@@ -1,0 +1,261 @@
+---
+import { Image } from "astro:assets";
+import Reveal from "../../components/Reveal.astro";
+import Layout from "../../layouts/Layout.astro";
+import type { Entry } from "../../lib/entries";
+import cryingJordan from "./assets/crying-jordan.webp";
+import doge from "./assets/doge.webp";
+import dramaticChipmunk from "./assets/dramatic-chipmunk.webp";
+import harold from "./assets/harold.webp";
+import successKid from "./assets/success-kid.webp";
+import thisIsFine from "./assets/this-is-fine.webp";
+import trollface from "./assets/trollface.webp";
+import wojakHoodie from "./assets/wojak-hoodie.webp";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { title, date, keywords, link } = entry.data;
+const play = "https://codememes.tristan-kennedy.workers.dev/";
+
+const mono = "font-mono text-[clamp(14px,1.1vw,18px)]/[2]";
+const column =
+  "mx-auto max-w-[36em] space-y-[1.1em] text-[clamp(19px,1.5vw,24px)]/[1.65]";
+const heading =
+  "mx-auto mb-[clamp(40px,5vw,80px)] max-w-[14em] text-center font-serif text-[clamp(40px,6vw,112px)]/[1.04] tracking-[-0.02em] text-balance";
+const section = "px-(--gutter) py-(--section-space)";
+const card = "reveal unrevealed:translate-y-8 unrevealed:opacity-0";
+
+const covers = [
+  { src: trollface, alt: "Trollface, on a red agent card", team: "red" },
+  { src: doge, alt: "Doge, on a blue agent card", team: "blue" },
+  {
+    src: thisIsFine,
+    alt: "The This Is Fine dog, on a neutral card",
+    team: "neutral",
+  },
+  {
+    src: wojakHoodie,
+    alt: "Wojak in a black hoodie, the assassin card",
+    team: "assassin",
+  },
+  {
+    src: harold,
+    alt: "Hide the Pain Harold, on a blue agent card",
+    team: "blue",
+  },
+  { src: cryingJordan, alt: "Crying Jordan, on a red agent card", team: "red" },
+  {
+    src: dramaticChipmunk,
+    alt: "Dramatic Chipmunk, on a neutral card",
+    team: "neutral",
+  },
+  { src: successKid, alt: "Success Kid, on a blue agent card", team: "blue" },
+];
+
+const questions = [
+  "If something like this takes three evenings and none of my own code, what is the job now?",
+  "Does “software engineer” mean something different in five years, or does it just mean less?",
+  "Is reviewing code I didn’t write a skill, or just the part that hasn’t been automated yet?",
+  "Who hires the junior engineer who would have spent a year learning to build this the slow way? And where do senior engineers come from after that?",
+  "When anyone can describe an app into existence, what is left that someone pays for?",
+  "Is “taste” or “judgment” a real answer, and if it is, how many people can make a living on it?",
+  "Every time I use it, am I teaching it the parts of the job I still have?",
+  "Should I be learning something else? What?",
+];
+---
+
+<Layout
+  title={title}
+  description="Codenames with memes, built for friends in three evenings without writing a line of it myself."
+>
+  <Reveal />
+  <article class="overflow-x-clip bg-charcoal text-paper">
+    <header
+      class="flex min-h-dvh flex-col justify-between px-(--gutter) pt-(--col-inset) pb-(--section-space) phone:min-h-0"
+    >
+      <p class:list={[mono, "flex justify-between gap-6 text-muted"]}>
+        <a
+          class="text-paper link phone:inline-flex phone:min-h-11 phone:items-center"
+          href="/index/"
+        >
+          $ cd ..
+        </a>
+        <span class="phone:hidden">
+          <time datetime={date}>{date}</time>
+          {` ${keywords.join(" ").toLowerCase()}`}
+        </span>
+      </p>
+
+      <div class="mt-16">
+        <h1
+          class="font-display text-[min(19vw,456px,32dvh)]/[0.8] font-extrabold tracking-[-0.035em] uppercase phone:text-[calc((100vw-48px)/4.6)]"
+        >
+          <span class="text-[#0badd7] motion-safe:animate-wipe-left">Code</span
+          ><span class="text-[#ff6247] motion-safe:animate-wipe-left"
+            >memes</span
+          >
+        </h1>
+        <p
+          class="mt-[clamp(28px,3vw,56px)] max-w-[22em] font-serif text-[clamp(28px,2.9vw,50px)]/[1.15] tracking-[-0.02em]"
+        >
+          Codenames, except every card is a meme. A private game for friends,
+          with rooms you join from a link.
+        </p>
+      </div>
+    </header>
+
+    <section class={section} data-reveal>
+      <div class={column}>
+        <p>
+          Two teams, red and blue, and a five-by-five board of memes drawn from
+          a deck of 72 pictures and GIFs. Each team has a spymaster who can see
+          which cards belong to whom. The spymaster gives one word and a number,
+          and their team tries to pick out the right cards without hitting the
+          other team’s, the neutral ones, or the one that loses you the game.
+        </p>
+        <p>
+          Someone makes a room and sends the link around. Nobody signs up.
+          Everyone drags their name onto a team, the host starts, and the board
+          stays in sync on every phone and laptop. The server turns down a clue
+          that’s already printed on a card, so you can’t say “fine” while
+          <i>This is fine</i> is still on the table.
+        </p>
+        <p>
+          It runs on a Cloudflare Worker, with one Durable Object per room
+          holding the game and the WebSockets. Rooms clean themselves up after
+          an hour empty.
+        </p>
+        <p class:list={[mono, "flex flex-wrap gap-x-8 pt-4"]}>
+          <a
+            class="link phone:inline-flex phone:min-h-11 phone:items-center"
+            href={play}>play it</a
+          >
+          <a
+            class="link phone:inline-flex phone:min-h-11 phone:items-center"
+            href={link}>source</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <section class={section}>
+      <h2 class={heading}>I didn’t write any of it</h2>
+      <div class={column}>
+        <p>
+          I write software for a living. Codememes was vibe coded start to
+          finish. I described what I wanted, played what came back, and said
+          what was wrong. Codex wrote the code.
+        </p>
+        <p>
+          The first commit went in on a Sunday night, October 4. The last one
+          went in Tuesday night. In between it got private rooms, a synced lobby
+          with draggable player pieces, full rounds with secret keys,
+          reconnecting when your phone drops, rematches with the same group,
+          rate limits, and a live deployment. That came to about 8,300 lines of
+          TypeScript, plus around 26,000 words of documentation it wrote for
+          itself along the way, so the next session would know what the last one
+          decided.
+        </p>
+        <p>
+          None of those pieces are new to me, but knowing how something works is
+          a lot quicker than building it, and building it used to be most of the
+          project. It’s interesting how fast you can make something now. I still
+          had to decide what the game should be and notice when something was
+          off, but that was most of what I did.
+        </p>
+      </div>
+    </section>
+
+    <section class={section} data-reveal>
+      <h2 class={heading}>So what’s the job?</h2>
+      <ol
+        class="mx-auto max-w-[36em] space-y-[1.4em] font-serif text-[clamp(22px,2vw,32px)]/[1.35] tracking-[-0.01em]"
+      >
+        {
+          questions.map((question, index) => (
+            <li
+              class:list={[card, "flex gap-[0.8em]"]}
+              style={`--delay:${index * 0.06}s`}
+            >
+              <span class="shrink-0 font-mono text-[0.55em]/[2.5] text-muted">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{question}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class={section}>
+      <h2 class={heading}>It drew the cards too</h2>
+      <div class={column}>
+        <p>
+          When you guess a card, it gets covered: red agent, blue agent,
+          bystander, or the assassin. The real game has a little illustrated
+          character on each of those. Codememes has 26 of them, each a meme
+          redrawn into the original game’s cover art, in the team colours. The
+          logo went through it too.
+        </p>
+        <p>
+          Each one came from a paragraph-long prompt. Some took a few rounds. At
+          one point Doge came back in a suit, and the fix was a prompt that,
+          among other things, asks for “absolutely no clothes.”
+        </p>
+        <p>
+          I could have written the code myself, just slower. I couldn’t have
+          made these. I can’t draw, and nothing I could make with the skills I
+          have now would come close to any of them.
+        </p>
+      </div>
+
+      <div
+        class="mt-(--section-space) grid grid-cols-4 gap-[clamp(8px,1vw,16px)] phone:grid-cols-2"
+        data-reveal
+      >
+        {
+          covers.map((cover, index) => (
+            <figure
+              class:list={[
+                card,
+                "overflow-hidden rounded-[clamp(6px,0.6vw,10px)] outline-2 -outline-offset-2",
+                cover.team === "red" && "outline-[#8e2927]",
+                cover.team === "blue" && "outline-[#1d507b]",
+                cover.team === "neutral" && "outline-[#7a6c55]",
+                cover.team === "assassin" && "outline-[#1a1917]",
+              ]}
+              style={`--delay:${index * 0.07}s`}
+            >
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                widths={[400, 800]}
+                sizes="(max-width: 700px) 50vw, 25vw"
+                class="block h-auto w-full"
+              />
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <footer class:list={[section, "pb-[calc(var(--section-space)*1.5)]"]}>
+      <p
+        class="mx-auto mb-[clamp(56px,8vw,128px)] max-w-[14em] text-center font-serif text-[clamp(32px,4.4vw,80px)]/[1.1] tracking-[-0.02em] text-balance"
+      >
+        How long until it doesn’t need me to describe it, either?
+      </p>
+      <p class:list={[mono, "text-center"]}>
+        <a
+          class="link phone:inline-flex phone:min-h-11 phone:items-center"
+          href="/index/"
+        >
+          $ cd ..
+        </a>
+      </p>
+    </footer>
+  </article>
+</Layout>

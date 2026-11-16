@@ -50,7 +50,7 @@ themed identity.
   around 50 entries, in the page rather than pinned over it.
 - **Entry pages (`/index/<slug>`)**: one per entry, each free to define its own
   typography, colour, layout, and interaction to suit the material. The only shared
-  requirement is an obvious way back. Dipsy Dolphin, This website, Escapism as escapism, the raycasting simulator, Puerto Rico, and Maine have their own
+  requirement is an obvious way back. Dipsy Dolphin, This website, Escapism as escapism, the raycasting simulator, Puerto Rico, Codememes, and Maine have their own
   pages, described in `.impeccable/surfaces/src-entries-*-page-astro.md`. The rest are
   placeholders for now; each will be designed with the owner section by section.
 - **About (`/about`)**: "Me, at length." A mostly paper page with the dithered
@@ -84,7 +84,7 @@ themed identity.
   motion.
 - The résumé is authored in Typst (`resume/`) and served at `/resume.pdf`.
 - Current records: Dipsy Dolphin, This website, Escapism as escapism, 2D raycasting vision simulator, Puerto Rico
-  (August 2026), and Maine (October 2026).
+  (August 2026), Codememes (October 4, 2026), and Maine (October 10, 2026).
 - Curated picks will probably be mostly projects and code. Allow that; don't force a
   balanced mix.
 
@@ -111,6 +111,8 @@ must not look like a copy of either.
 - The owner's Puerto Rico photos (a shared iCloud album), with their capture times
   and GPS, and the owner's account of the lost phone.
 - The owner's Maine photos (a shared iCloud album), with capture times and GPS.
+- The public Codememes repository (github.com/tristan-kennedy/codememes): its commit history,
+  docs, cover art and its generation prompts (`docs/assets/shipping-art.json`), and the live game.
 
 There are no other trip stories or photographs, and no testimonials, clients, or metrics. Never
 invent experiences, employers, results, or entry content.

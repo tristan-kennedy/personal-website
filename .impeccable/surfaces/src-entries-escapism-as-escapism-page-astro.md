@@ -51,9 +51,11 @@ the verdict, DESIGN.md, and every shipping raster carrying its provenance
   sharp at any size. A lone door in a dark field under a crescent moon, placed upper right
   to agree with the shared sun. Through it, dawn and a road ending at another, dark door.
   The door within a door is the title's joke, and the essay's doubt.
-- **Night.** "Is escapism even bad?", the page's only heading. Why we're so sure.
-- **Dusk.** The test, and why it's hard to apply.
-- **Plum.** Hiding, and getting through the week.
+- **Night.** "Is escapism even bad?", the page's only heading. Why we're so sure, and
+  why sorting by kind of activity doesn't hold up (videos until 2 a.m. against an hour
+  of a hard game with friends).
+- **Dusk.** The test, why it's hard to apply, and the second test: whether you can stop.
+- **Plum.** Hiding, getting through the week, and the problem that comes loose on a walk.
 - **Coral.** The three kinds in one plain sentence.
 - **Paper.** The guilt, then "I can't tell if this is a defense of escapism or just more of
   it." at display size, which is the title's payoff, then the way back.
@@ -79,8 +81,10 @@ beside the title was tried first and sat in the fading edge, half eaten. The cor
 ## Notes
 
 - Text is a loose rewrite of the March 2026 post (`dc609cf`,
-  `src/content/posts/escapism-as-escapism.mdx`), about 230 words. The test, the three
-  kinds, self-care as cover, and the old guilt come from it. The doubt is new and was asked
+  `src/content/posts/escapism-as-escapism.mdx`), about 330 words. The test, the three
+  kinds, self-care as cover, the old guilt, and (added 2026-11-16, when the owner asked
+  for a little more length) the videos-against-games comparison, the can-I-stop test, and
+  the walk or film that unsticks a problem come from it. The doubt is new and was asked
   for, and those lines speak for the owner and need their approval.
 - The title's size comes from the room beside the door, because `--gutter` grows past
   `--page-max` and a fixed size overflowed under the door on ultrawide screens. `--shut`

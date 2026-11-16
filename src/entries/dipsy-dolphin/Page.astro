@@ -268,19 +268,16 @@ if isinstance(action_payload, dict):
             something, you’re watching it happen.
           </p>
           <p>
-            The deeper reason I built it was to see what local LLMs could do
-            once they were placed inside a product with real constraints. I was
-            less interested in benchmarking prompts than in one concrete
-            question: if the model runs on a real Windows machine, behind a
-            character you can see, how useful can it get before the experience
-            starts to feel unreliable, vague, or fake?
+            I built it to see what a local LLM could do inside an actual
+            product. The question I had was this: if the model runs on a normal
+            Windows machine, behind a character you can see, how useful can it
+            get before it starts to feel unreliable or fake?
           </p>
           <p>
             So Dipsy is a testbed for local inference, structured responses,
             constrained actions, and desktop UX, in a dolphin suit. I wanted it
-            lively enough to be fun, coherent enough to be believable, and
-            bounded enough to trust. Those three pull against each other, and
-            that pull shaped almost every decision in the project.
+            fun to have around but safe to trust, and those two pull against
+            each other in almost every decision.
           </p>
           <p>
             The brain is Qwen 3.5 9B, a 5.7 GB model running through llama.cpp
@@ -326,27 +323,25 @@ if isinstance(action_payload, dict):
         <SectionHeading {...character} />
         <div class:list={[prose, headingGap]}>
           <p>
-            I framed Dipsy as a companion first and a capability surface second,
-            because that changes what counts as success. A utility can get away
-            with being invisible. A character can’t. Dipsy has to feel present
-            when it’s doing nothing, and stay interruptible and understandable
-            when it’s doing something.
+            I treated Dipsy as a companion first and a tool second, because that
+            changes what counts as success. A utility can get away with being
+            invisible. A character can’t. Dipsy has to feel present when it’s
+            doing nothing, and stay interruptible and understandable when it’s
+            doing something.
           </p>
           <p>
             That ruled out a chat window with a mascot attached. If the only
             impressive thing in the system was that the model answered a
-            question, the product would feel hollow. The bubble had to matter.
-            The timing had to matter. Even the moments where Dipsy does nothing
-            had to feel intentional, because idling is part of the product, not
-            dead space between prompts.
+            question, the product would feel hollow. The bubble and the timing
+            had to matter, and so did the moments where Dipsy does nothing,
+            because idling is part of the product too.
           </p>
           <p>
             I also wanted a practical answer about where local models are strong
-            enough right now. The answer, at least here, isn’t “everywhere.” The
-            model does best with a clear prompt contract, a narrow execution
-            surface, and a visible loop that makes its decisions legible. Dipsy
-            works because nothing asks the model to be magical. It only has to
-            be structured, situational, and consistent.
+            enough right now. Here, at least, the model does best with a clear
+            prompt contract, a narrow set of things it can do, and a visible
+            loop where you can see what it decided. Nothing in Dipsy asks it to
+            be magical, just consistent.
           </p>
           <p>That led to four hard rules:</p>
         </div>
@@ -385,9 +380,8 @@ if isinstance(action_payload, dict):
             "col-start-4 row-start-1 self-end pl-(--col-inset) phone:pl-0",
           ]}
         >
-          A joke is a performance, delivered on top of whatever you were doing.
-          The whole idea is that it’s a character on your desktop, not a local
-          model hidden behind a text box.
+          A joke gets performed on top of whatever you were doing, by a
+          character standing on your desktop.
         </figcaption>
       </figure>
 
@@ -398,7 +392,7 @@ if isinstance(action_payload, dict):
         <SectionHeading {...ownJob} />
         <div class:list={[prose, headingGap]}>
           <p>
-            The architecture is deliberately direct. A PySide6 shell owns the
+            The architecture is simple on purpose. A PySide6 shell owns the
             window. A controller owns decisions. A provider finds the model and
             runs it. A parser turns its replies into validated turns. If the
             model asks for an action, that request goes through a registry
@@ -422,21 +416,19 @@ if isinstance(action_payload, dict):
         </dl>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
-            That separation is the most important technical decision in the
-            repo, and it matters more here than in a normal app. Once a
+            That separation is the most important decision in the repo. Once a
             character is standing on your desktop, people read intent into tiny
-            things. A delayed reply, a mistimed animation, or a badly scoped
-            action is much more obvious than it would be in a utility. Keeping
-            the layers apart helps the whole thing feel deliberate instead of
-            chaotic.
+            things, and a delayed reply or a mistimed animation stands out much
+            more than it would in a utility. Keeping the layers apart makes
+            those easier to get right.
           </p>
           <p>
-            This is also where the experiment gets real. A lot of local-model
-            demos stop at “it generated text.” Dipsy’s model gets event context,
-            session state, memory summaries, and scene opportunities, then has
-            to return a turn the rest of the system can validate and stage.
-            Startup, onboarding, chat, and inactivity all run through that same
-            path, so they don’t fragment into special cases across the UI.
+            A lot of local-model demos stop at “it generated text.” Dipsy’s
+            model gets event context, session state, memory summaries, and scene
+            opportunities, then has to return a turn the rest of the system can
+            validate and stage. Startup, onboarding, chat, and inactivity all
+            run through that same path, so they don’t fragment into special
+            cases across the UI.
           </p>
           <p>
             It also gave me better questions than “was that clever?” Did it pick
@@ -464,18 +456,17 @@ if isinstance(action_payload, dict):
             they match the contract.
           </p>
           <p>
-            This is the core of the whole experiment. I didn’t want Dipsy to
-            work in the loose demo sense, where a model says something plausible
-            and a person mentally fills in the gaps. I wanted it to work in the
-            product sense, where the app can confidently use what comes back.
-            That meant treating the LLM as a probabilistic component inside a
-            typed system rather than a mystical brain.
+            I didn’t want Dipsy to work in the loose demo sense, where a model
+            says something plausible and a person mentally fills in the gaps. I
+            wanted the app to be able to use what comes back without a person in
+            the loop, which meant treating the LLM as one unreliable part inside
+            a typed system.
           </p>
           <p>
             Once I framed it that way, a lot of choices got easier. Allowed
             actions could be enumerated. Emotion could be six bounded numbers
-            instead of hand-wavy flavor. That discipline doesn’t make the
-            character less fun. It makes the fun shippable.
+            instead of hand-wavy flavor, and none of it made the character any
+            less fun.
           </p>
         </div>
         <pre
@@ -507,9 +498,8 @@ if isinstance(action_payload, dict):
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
             Anything else gets a line straight from the source: “That routine is
-            not on Dipsy’s approved stage list.” A character app should be
-            surprising in what it says and predictable in what it’s allowed to
-            do.
+            not on Dipsy’s approved stage list.” I wanted it surprising in what
+            it says and predictable in what it’s allowed to do.
           </p>
         </div>
       </section>
@@ -540,12 +530,10 @@ if isinstance(action_payload, dict):
       <section class:list={[grid, "pt-(--section-space)"]}>
         <div class={prose}>
           <p>
-            That’s the difference between a fun demo and a releasable feature. A
-            demo can imply capability. A product has to define it. Dipsy can’t
-            invent a tool. The request stays inside a known contract, the
-            runtime honors it or rejects it cleanly, and Dipsy’s follow-up line
-            reacts to what really happened. That makes the whole system feel
-            more honest.
+            Dipsy can’t invent a tool. The request stays inside a known
+            contract, the runtime honors it or rejects it cleanly, and Dipsy’s
+            follow-up line reacts to what really happened, so it never claims to
+            have done something it didn’t.
           </p>
         </div>
       </section>
@@ -561,8 +549,7 @@ if isinstance(action_payload, dict):
             I wanted Dipsy to feel like a real Windows application, not a script
             that happened to open a window. PySide6 gave it room for actual
             staging: an always-on-top window, sprite rendering, bubble
-            placement, dialogue timing, and animation states that make it feel
-            embodied.
+            placement, dialogue timing, and animation states.
           </p>
           <p>
             The plan was for the character to visibly react to what the model
@@ -673,14 +660,11 @@ if isinstance(action_payload, dict):
             runtime during setup, which keeps the release to a single file.
           </p>
           <p>
-            That’s part of the research too. It’s easy to overestimate a local
-            LLM in a hand-tuned dev environment. Once you package the app and
-            make the install story explicit, you stop thinking about impressive
-            one-off outputs and start thinking about repeatable behavior. The
-            interesting question was never whether a local model could say
-            something entertaining once. It was whether it could carry a whole
-            product loop: startup, onboarding, memory, idle presence,
-            constrained actions, and visual feedback.
+            It’s easy to overestimate a local LLM in a hand-tuned dev
+            environment. Once you package the app and make the install story
+            explicit, you start caring less about one great output and more
+            about whether it behaves the same way every time, through startup,
+            onboarding, memory, idling, actions, and feedback.
           </p>
         </div>
       </section>
@@ -727,34 +711,26 @@ if isinstance(action_payload, dict):
         <SectionHeading {...whatIdKeep} />
         <div class:list={[prose, headingGap]}>
           <p>
-            The 138 tests aren’t there to chase coverage. They sit on the
-            contracts that matter: controller behavior, output parsing,
-            packaging helpers, profile persistence, animation rules, and
-            presentation coordination. Those are the places where state, model
-            output, and UI run into each other, so that’s where the risk is.
+            The 138 tests sit on the contracts: controller behavior, output
+            parsing, packaging helpers, profile persistence, animation rules,
+            and presentation coordination. Those are the places where state,
+            model output, and UI run into each other, so that’s where the risk
+            is.
           </p>
           <p>
-            So here’s my answer to the question that started this. Local LLMs
-            are already good enough to power a narrow, personality-rich desktop
-            companion, if the rest of the system is designed carefully around
-            them. They aren’t good enough to trust blindly, and they don’t
-            become good product components by accident. Given structure,
-            guardrails, and a visible role in the UI, they’re a lot more useful
-            than a novelty demo.
+            So how much can a local LLM do? Enough to run a small desktop
+            companion with a lot of personality, if the rest of the system is
+            built carefully around it. Not enough to trust blindly. With some
+            structure, guardrails, and a visible role in the UI, it’s a lot more
+            useful than a novelty demo.
           </p>
           <p>
             Dipsy is also one of the clearest looks I’ve had at the gap between
-            LLM capability and product capability. It works best when that gap
-            is acknowledged instead of hidden. The model contributes
-            interpretation, tone, and structured intent. The app contributes
-            state, validation, timing, rendering, and safety. That division of
-            labor is the main thing I’d carry into any future local-first
-            assistant.
-          </p>
-          <p>
-            It’s the kind of software I like building: playful on the surface,
-            disciplined underneath, and opinionated about where the real
-            complexity belongs.
+            what an LLM can do and what a product needs from it. The model
+            contributes interpretation, tone, and structured intent. The app
+            contributes state, validation, timing, rendering, and safety. That
+            division of labor is the main thing I’d carry into any future
+            local-first assistant.
           </p>
           <p>
             The project is on pause now, left runnable, packaged, and
