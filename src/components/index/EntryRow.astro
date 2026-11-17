@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { entry, tier, place, slide } = Astro.props;
-const { title, colour, accents } = entry.data;
+const { title, colour, accents, stacked } = entry.data;
+const words = title.split(" ");
 const style = [
   "--left: " + place.left + "cqi",
   "--right: " + place.right + "cqi",
@@ -57,7 +58,20 @@ const side = place.serif ? "deck:self-end deck:text-right" : "deck:self-start";
       aria-hidden="true"
     >
       <span class:list={["dither-text [transition:color_0.3s_ease]", side]}
-        >{title}</span
+        >{
+          stacked
+            ? words.map((word, i) =>
+                i ? (
+                  <>
+                    <br />
+                    {word}
+                  </>
+                ) : (
+                  word
+                ),
+              )
+            : title
+        }</span
       >
       <span class="invisible"
         ><EntryMeta entry={entry} slide={slide} right={place.serif} /></span
@@ -71,7 +85,20 @@ const side = place.serif ? "deck:self-end deck:text-right" : "deck:self-start";
       ]}
       data-title
     >
-      {title}
+      {
+        stacked
+          ? words.map((word, i) =>
+              i ? (
+                <>
+                  <br />
+                  {word}
+                </>
+              ) : (
+                word
+              ),
+            )
+          : title
+      }
     </h2>
     <EntryMeta entry={entry} slide={slide} right={place.serif} />
   </a>

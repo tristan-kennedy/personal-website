@@ -8,7 +8,8 @@ pnpm dev
 pnpm build
 ```
 
-Cloudflare Workers Builds runs `pnpm build` and serves `dist/` (see `wrangler.jsonc`). The Typst résumé
+Cloudflare Workers Builds runs `pnpm build` and serves `dist/` (see `wrangler.jsonc`), plus the
+Open Court Worker on `/api/*`. The Typst résumé
 in `resume/` is compiled to `/resume.pdf` during the build.
 
 Each entry is a folder in `src/entries/`, with its metadata in `entry.json`:

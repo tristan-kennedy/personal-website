@@ -1,5 +1,14 @@
 {
   "name": "personal-website",
+  "main": "./src/entries/open-court/components/worker.ts",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COURT", "class_name": "Court" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Court"] }],
 }

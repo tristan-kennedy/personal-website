@@ -86,7 +86,8 @@ scripts/
                              simple-lama-inpainting (--no-deps) for removal
   full-history.mjs           Unshallow CI checkouts so the git log is complete
 public/                      Static files (favicon, résumé, dither PNGs, _headers)
-wrangler.jsonc               Workers deploy config: serves dist/ as static assets
+wrangler.jsonc               Workers deploy config: serves dist/ as static assets and
+                             runs Open Court's Worker for /api/*
 resume/                      Typst résumé source and fonts
 docs/                        PRODUCT.md, DESIGN.md, this file
 ```
@@ -111,6 +112,13 @@ Add a folder only when the entry has something to put in it, and don't add other
 Code used by one entry stays in that entry. Nothing outside `src/entries/<slug>/`
 imports from it, apart from the globs that find these three top-level files. Code that
 a second entry needs moves to `src/lib/` or `src/components/`.
+
+The one exception is Open Court's server. `wrangler.jsonc` points `main` at
+`src/entries/open-court/components/worker.ts`, which routes `/api/court` to the `Court`
+Durable Object in `court.ts`. Everything else is still served as static assets, because
+`run_worker_first` only covers `/api/*`. The room rules in `room.ts` run in both the
+Durable Object and the browser, which falls back to a local game against the computer
+when the server can't be reached (as under `pnpm dev`).
 
 ## Styling conventions
 
@@ -161,6 +169,7 @@ and each level works without the others:
 1. **Colour.** `"colour": "#rrggbb"` in the JSON gives the row a boiling splat
    behind its title and turns the page sweep that colour. `"accents"` (up to three,
    taken from the peek's own palette) mottle the leading edge of the sweep.
+   `"stacked": true` sets each word of the title on its own line on the Index.
 2. **Peek.** `peek.ts` in the entry's folder default-exports an `Effect` (see
    `src/lib/dither/effect.ts`) that replaces the splat with its own animation. `reach`
    sets how far it spreads from the title on each side, in title heights (capped at
@@ -184,7 +193,10 @@ pnpm dev     # local server on :4321
 pnpm build   # résumé, full git history, astro build → dist/
 ```
 
-Workers Builds runs `pnpm build`, then `wrangler deploy` serves `dist/` per `wrangler.jsonc`.
+Workers Builds runs `pnpm build`, then `wrangler deploy` serves `dist/` per `wrangler.jsonc`
+and deploys the Worker and its Durable Object. To try Open Court's multiplayer locally, run
+`pnpm build` and then `npx wrangler dev`; `pnpm dev` alone has no server, so the court plays
+offline against the computer.
 
 Internal links end in a slash (`/index/`, `/about/`, `/index/<slug>/`), and Astro's
 `trailingSlash: "always"` holds dev to the same rule. Cloudflare treats `/index` as the

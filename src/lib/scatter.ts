@@ -71,7 +71,7 @@ export function scatter(
   const seed = hash(entry.id);
   const wall = tierAt(newestFirst) === "scrap";
   const serif = (wall ? seed >>> 5 : oldestFirst) % 2 === 1;
-  const { title } = entry.data;
+  const { title, stacked } = entry.data;
   const words = title
     .split(" ")
     .map((word) => word.length + word.replace(/[^mw]/gi, "").length / 2);
@@ -86,9 +86,11 @@ export function scatter(
     alignRight: drift > 0,
     ...boxAround(
       50 + drift * wiggle(newestFirst),
-      fitted(words, (characters) => widthAt(characters) + META_ROOM, BOX),
+      stacked
+        ? widthAt(longestWord) + META_ROOM
+        : fitted(words, (characters) => widthAt(characters) + META_ROOM, BOX),
     ),
     deck: Math.min(DECK_LARGEST, (DECK_FILL * fullWidth) / longestWord),
-    deckLines: linesAt(words, longestWord / DECK_FILL),
+    deckLines: stacked ? words.length : linesAt(words, longestWord / DECK_FILL),
   };
 }

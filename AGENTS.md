@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Tristan Kennedy's personal archive: Astro, Tailwind CSS v4, static on Cloudflare Workers (static assets).
+Tristan Kennedy's personal archive: Astro, Tailwind CSS v4, static on Cloudflare Workers (static assets), plus one Durable Object for Open Court.
 
 ## Read first
 
 - `docs/PRODUCT.md`: what the site is for, the content model, and constraints.
 - `docs/DESIGN.md`: the visual system. Read it before any interface change.
 - `docs/ARCHITECTURE.md`: file layout, packages, and styling conventions.
-- `.impeccable/surfaces/`: each page's composition and what was rejected (`src-pages-index-astro.md` is the homepage, `src-pages-index-index-astro.md` is the Index, `src-pages-about-astro.md` is About, `src-pages-404-astro.md` is the 404, `src-entries-dipsy-dolphin-page-astro.md` is Dipsy's page, `src-entries-escapism-as-escapism-page-astro.md` is Escapism, `src-entries-2d-raycasting-page-astro.md` is the raycasting simulator, `src-entries-this-website-page-astro.md` is This website, `src-entries-puerto-rico-page-astro.md` is Puerto Rico, `src-entries-codememes-page-astro.md` is Codememes, `src-entries-maine-page-astro.md` is Maine).
+- `.impeccable/surfaces/`: each page's composition and what was rejected (`src-pages-index-astro.md` is the homepage, `src-pages-index-index-astro.md` is the Index, `src-pages-about-astro.md` is About, `src-pages-404-astro.md` is the 404, `src-entries-dipsy-dolphin-page-astro.md` is Dipsy's page, `src-entries-escapism-as-escapism-page-astro.md` is Escapism, `src-entries-2d-raycasting-page-astro.md` is the raycasting simulator, `src-entries-this-website-page-astro.md` is This website, `src-entries-puerto-rico-page-astro.md` is Puerto Rico, `src-entries-codememes-page-astro.md` is Codememes, `src-entries-maine-page-astro.md` is Maine, `src-entries-open-court-page-astro.md` is Open Court).
 - Impeccable lives in `.agents/skills/impeccable/` (pinned by `skills-lock.json`, defaults in `.impeccable/config.json`). Follow its SKILL.md for design work. The owner's explicit instructions take precedence.
 
 ## Rules
@@ -21,6 +21,7 @@ Tristan Kennedy's personal archive: Astro, Tailwind CSS v4, static on Cloudflare
 - Don't design entry pages, restore rejected ideas, or change an entry's Index scene without working through it with the owner section by section.
 - Call catalog records "entries" and their destinations "pages", never "worlds".
 - Don't invent content (trips, photos, stories, metrics).
+- Never add, remove, or change an entry's `featured` number unless the owner asks. It sets the homepage Favorites.
 - No redirects for retired pages, compatibility aliases, route-existence checks, or publication filters.
 - No tests unless asked. Run `pnpm build` and check the pages in a browser.
 - Keep changes scoped and preserve unrelated work.

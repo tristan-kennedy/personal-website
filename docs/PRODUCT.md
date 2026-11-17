@@ -50,7 +50,7 @@ themed identity.
   around 50 entries, in the page rather than pinned over it.
 - **Entry pages (`/index/<slug>`)**: one per entry, each free to define its own
   typography, colour, layout, and interaction to suit the material. The only shared
-  requirement is an obvious way back. Dipsy Dolphin, This website, Escapism as escapism, the raycasting simulator, Puerto Rico, Codememes, and Maine have their own
+  requirement is an obvious way back. Dipsy Dolphin, This website, Escapism as escapism, the raycasting simulator, Puerto Rico, Codememes, Maine, and Open Court have their own
   pages, described in `.impeccable/surfaces/src-entries-*-page-astro.md`. The rest are
   placeholders for now; each will be designed with the owner section by section.
 - **About (`/about`)**: "Me, at length." A mostly paper page with the dithered
@@ -74,8 +74,8 @@ themed identity.
 - No entry descriptions, fixed content types, or publication statuses. Every record
   is listed and has a page at `/index/<slug>`, a placeholder until it has its own. No
   route-existence checks, redirects for retired pages, or compatibility aliases.
-- The homepage takes four picks (by `featured`) that exclude the newest entry, plus
-  the three newest entries for Recents, all from the same records as the index.
+- The homepage takes four picks (by `featured`) that exclude the three newest
+  entries, plus those three for Recents, all from the same records as the index.
 - Catalog records are "entries"; their destinations are "pages". The owner rejected
   "worlds".
 - Entries need not all show a title, keywords, thumbnail, and date. The data must
@@ -84,7 +84,8 @@ themed identity.
   motion.
 - The résumé is authored in Typst (`resume/`) and served at `/resume.pdf`.
 - Current records: Dipsy Dolphin, This website, Escapism as escapism, 2D raycasting vision simulator, Puerto Rico
-  (August 2026), Codememes (October 4, 2026), and Maine (October 10, 2026).
+  (August 2026), Codememes (October 4, 2026), Maine (October 10, 2026), and Open Court
+  (November 16, 2026).
 - Curated picks will probably be mostly projects and code. Allow that; don't force a
   balanced mix.
 

@@ -25,6 +25,7 @@ const entries = defineCollection({
     featured: z.number().int().positive().optional(),
     colour: hex.optional(),
     accents: z.array(hex).max(3).default([]),
+    stacked: z.boolean().default(false),
   }),
 });
 

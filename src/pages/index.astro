@@ -8,9 +8,9 @@ import Closing from "../components/home/Closing.astro";
 import { getEntries } from "../lib/entries";
 
 const entries = await getEntries();
-const latest = entries[0];
+const recent = entries.slice(0, 3);
 const picks = entries
-  .filter((entry) => entry.id !== latest?.id)
+  .filter((entry) => !recent.includes(entry))
   .sort((a, b) => (a.data.featured ?? Infinity) - (b.data.featured ?? Infinity))
   .slice(0, 4);
 ---
@@ -19,6 +19,6 @@ const picks = entries
   <Reveal />
   <Hero />
   <About />
-  <Favorites picks={picks} recent={entries.slice(0, 3)} />
+  <Favorites picks={picks} recent={recent} />
   <Closing />
 </Layout>

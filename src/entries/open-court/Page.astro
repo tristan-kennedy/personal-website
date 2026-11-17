@@ -1,0 +1,184 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import type { Entry } from "../../lib/entries";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { title, date, keywords } = entry.data;
+
+const mono = "font-mono text-[clamp(14px,1.1vw,18px)]/[2]";
+const button =
+  "min-h-11 cursor-pointer border-2 border-[#05070b] px-4 font-mono text-[13px] font-bold tracking-[0.12em] uppercase shadow-[3px_3px_0_#05070b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#05070b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8f23c]";
+const pad =
+  "grid size-14 cursor-pointer touch-none place-items-center border-2 border-[#05070b] bg-[#1c406c] font-mono text-lg text-paper shadow-[3px_3px_0_#05070b] select-none active:bg-[#2a5c98]";
+const column =
+  "max-w-[38em] space-y-[1.1em] text-[clamp(18px,1.4vw,22px)]/[1.65]";
+---
+
+<Layout
+  title={title}
+  description="One tennis court for everyone on the page. Play the computer, or whoever else turns up. Everyone else watches from the stands."
+>
+  <article
+    data-court
+    class="bg-[#05070b] text-paper selection:bg-[#e8f23c] selection:text-[#05070b]"
+  >
+    <section class="flex h-dvh min-h-[540px] flex-col">
+      <p class:list={[mono, "flex justify-between gap-6 px-(--gutter) py-3"]}>
+        <a
+          class="link phone:inline-flex phone:min-h-11 phone:items-center"
+          href="/index/"
+        >
+          $ cd ..
+        </a>
+        <span class="text-muted phone:hidden">
+          <time datetime={date}>{date}</time>
+          {` ${keywords.join(" ").toLowerCase()}`}
+        </span>
+      </p>
+
+      <div
+        data-frame
+        class="relative grid min-h-0 flex-1 place-items-center overflow-hidden"
+      >
+        <canvas
+          hidden
+          tabindex="0"
+          aria-label="Open Court, a shared tennis court. Arrow keys move, space swings or serves, C cheers from the stands."
+          aria-describedby="court-status"
+          class="outline-offset-4 [image-rendering:pixelated] focus-visible:outline-2 focus-visible:outline-[#e8f23c]"
+        ></canvas>
+        <p
+          data-fallback
+          class:list={[mono, "px-(--gutter) text-center text-muted"]}
+        >
+          The court needs JavaScript. The rules are below.
+        </p>
+      </div>
+
+      <div
+        data-controls
+        class="hidden flex-wrap items-center justify-center gap-3 px-(--gutter) py-3 data-[ready=true]:flex"
+      >
+        <button
+          data-play
+          type="button"
+          class:list={[button, "bg-[#e8f23c] text-[#05070b]"]}
+        >
+          Play
+        </button>
+        <button
+          data-cheer
+          type="button"
+          class:list={[button, "bg-paper text-[#05070b]"]}
+        >
+          Cheer
+        </button>
+        <button
+          data-leave
+          hidden
+          type="button"
+          class:list={[button, "bg-[#2a5c98] text-paper"]}
+        >
+          Step off
+        </button>
+        <button
+          data-mute
+          type="button"
+          class:list={[button, "bg-[#11243d] text-paper"]}
+        >
+          Sound on
+        </button>
+      </div>
+
+      <div
+        aria-hidden="true"
+        class="hidden items-center justify-between px-(--gutter) pb-4 pointer-coarse:flex"
+      >
+        <div class="grid grid-cols-3 gap-1.5">
+          <span></span>
+          <button data-key="up" tabindex="-1" type="button" class={pad}
+            >↑</button
+          >
+          <span></span>
+          <button data-key="left" tabindex="-1" type="button" class={pad}
+            >←</button
+          >
+          <button data-key="down" tabindex="-1" type="button" class={pad}
+            >↓</button
+          >
+          <button data-key="right" tabindex="-1" type="button" class={pad}
+            >→</button
+          >
+        </div>
+        <button
+          data-key="swing"
+          tabindex="-1"
+          type="button"
+          class:list={[
+            pad,
+            "size-24 rounded-full bg-[#e8f23c] text-[#05070b] active:bg-[#c9d42a]",
+          ]}
+        >
+          Swing
+        </button>
+      </div>
+
+      <p id="court-status" data-status aria-live="polite" class="sr-only"></p>
+    </section>
+
+    <section
+      class="px-(--gutter) pt-(--section-space) pb-[clamp(120px,14vw,220px)]"
+    >
+      <div class:list={[column, "mx-auto"]}>
+        <h1
+          class="font-display text-[clamp(56px,9vw,150px)]/[0.9] font-extrabold tracking-[-0.02em] uppercase"
+        >
+          {title}
+        </h1>
+        <p>
+          One court, shared by everyone who has this page open. If nobody else
+          is here, you play the computer. If someone else turns up, they take
+          the computer’s place. Anyone after that sits in the stands, cheers,
+          and waits for a turn. Winner stays on.
+        </p>
+        <h2 class:list={[mono, "pt-6 text-[#e8f23c]"]}>How to play</h2>
+        <ul class="list-none space-y-[0.6em]">
+          <li>Arrow keys move. On a phone, use the pad under the court.</li>
+          <li>Space swings. Time it so the ball reaches you mid-swing.</li>
+          <li>
+            Hold an arrow as you hit to aim: left or right for the lines, up to
+            hit deep, down to drop it short.
+          </li>
+          <li>
+            Serving takes two presses: one to toss, one to hit. Hit it near the
+            top of the toss.
+          </li>
+          <li>
+            First to three games wins. The loser goes to the stands if someone
+            is waiting.
+          </li>
+          <li>From the stands, C cheers. Esc steps off the court.</li>
+        </ul>
+        <p class:list={[mono, "pt-6"]}>
+          <a
+            class="link phone:inline-flex phone:min-h-11 phone:items-center"
+            href="/index/"
+          >
+            $ cd ..
+          </a>
+        </p>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  import { startCourt } from "./components/game";
+
+  const stage = document.querySelector<HTMLElement>("[data-court]");
+  if (stage) startCourt(stage);
+</script>

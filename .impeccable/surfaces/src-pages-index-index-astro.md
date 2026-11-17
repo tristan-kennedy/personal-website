@@ -116,6 +116,10 @@ Each has its own `src/entries/<slug>/peek.ts`:
   Houses, shutters, and palm scale with the title's line height only up to 60 dots, so
   the scene stays low on ultrawide screens. Corner leaves, fog through the walls, noisy
   ragged ends, drifting dappled shade, and gaps between houses were tried and dropped.
+- **Open Court.** Tennis-ball yellow, its title stacked one word per line. Two
+  floodlights at either side of the title with moths, their beams lighting a dithered
+  treeline, over a strip of blue court with a baseline and a small net. A rally with
+  players and a ball was tried and dropped.
 - **Maine.** Three ridges of trees in fall colours with some green, through drifting fog.
 - **Dipsy Dolphin.** Teal base. The real talking character from the project, dithered,
   on a retro Windows desktop with a speech bubble, old windows, folders, a moving
