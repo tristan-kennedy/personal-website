@@ -3,10 +3,12 @@
 A personal archive built with Astro and Tailwind CSS.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
-pnpm build
+mise install   # Node 26 and pnpm 10.32.1, from mise.toml
+mise run dev   # installs dependencies, then starts http://localhost:4321
+mise run build
 ```
+
+Without mise, use Node 22.13+ and `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm build`.
 
 Cloudflare Workers Builds runs `pnpm build` and serves `dist/` (see `wrangler.jsonc`), plus the
 Open Court Worker on `/api/*`. The Typst résumé

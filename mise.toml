@@ -1,0 +1,21 @@
+[tools]
+node = "26"
+pnpm = "10.32.1"
+
+[tasks.setup]
+description = "Install dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the dev server"
+depends = ["setup"]
+run = "pnpm dev"
+
+[tasks.build]
+description = "Build the site into dist/"
+depends = ["setup"]
+run = "pnpm build"
+
+[tasks.preview]
+description = "Serve the last build"
+run = "pnpm preview"
