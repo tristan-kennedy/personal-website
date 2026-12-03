@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import { photoOf, widthShare } from "./cans";
+
+interface Props {
+  id: string;
+  name: string;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { id, name, sizes, class: className, eager = false } = Astro.props;
+const photo = photoOf(id);
+---
+
+<Image
+  src={photo}
+  alt={name}
+  widths={[120, 240, 480]}
+  sizes={sizes}
+  loading={eager ? "eager" : "lazy"}
+  class:list={["mx-auto block h-auto max-w-none", className]}
+  style={`width:${(widthShare(id) * 100).toFixed(2)}%`}
+/>

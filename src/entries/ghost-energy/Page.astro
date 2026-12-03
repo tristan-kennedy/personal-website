@@ -1,0 +1,35 @@
+---
+import Reveal from "../../components/Reveal.astro";
+import Layout from "../../layouts/Layout.astro";
+import type { Entry } from "../../lib/entries";
+import Log from "./components/Log.astro";
+import { allCans } from "./components/cans";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { title, date, keywords } = entry.data;
+const cans = await allCans();
+---
+
+<Layout
+  title={title}
+  description="Every Ghost Energy flavor I could find, ranked, with what I think of each."
+>
+  <Reveal />
+  <article class="overflow-x-clip">
+    <Log cans={cans} date={date} keywords={keywords} />
+    <footer
+      class="bg-charcoal px-(--gutter) pt-(--section-space) pb-[calc(var(--section-space)*1.5)] text-center font-mono text-[clamp(13px,1vw,16px)]/[1.8] text-paper"
+    >
+      <a
+        class="link phone:inline-flex phone:min-h-11 phone:items-center"
+        href="/index/"
+      >
+        $ cd ..
+      </a>
+    </footer>
+  </article>
+</Layout>

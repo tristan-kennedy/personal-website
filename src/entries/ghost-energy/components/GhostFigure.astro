@@ -1,0 +1,51 @@
+---
+import {
+  GHOST_BODY,
+  GHOST_EYES,
+  GHOST_HEIGHT,
+  GHOST_WIDTH,
+} from "./ghost-logo";
+
+interface Props {
+  name: string;
+  colour: string;
+  eye?: string;
+  mirror?: boolean;
+  x?: number;
+  y?: number;
+  scale?: number;
+  class?: string;
+}
+
+const {
+  name,
+  colour,
+  eye = "#1b1a17",
+  mirror = false,
+  x = 0.5,
+  y = 1,
+  scale = 1,
+  class: className,
+} = Astro.props;
+const align = `${x === 0 ? "xMin" : x === 1 ? "xMax" : "xMid"}${y === 0 ? "YMin" : y === 1 ? "YMax" : "YMid"}`;
+---
+
+<div
+  aria-hidden="true"
+  class:list={["pointer-events-none", className]}
+  data-ghost={name}
+  data-colour={colour}
+  data-eye={eye}
+  data-place={JSON.stringify({ x, y, scale, mirror })}
+>
+  <svg
+    viewBox={`0 0 ${GHOST_WIDTH} ${GHOST_HEIGHT}`}
+    preserveAspectRatio={`${align} meet`}
+    class="absolute [[data-ghost]:has(canvas[data-painted])_&]:hidden"
+    style={`left:${(1 - scale) * x * 100}%;top:${(1 - scale) * y * 100}%;width:${scale * 100}%;height:${scale * 100}%;${mirror ? "transform:scaleX(-1);" : ""}`}
+  >
+    <path d={GHOST_BODY} fill={colour}></path>
+    <path d={GHOST_EYES} fill={eye}></path>
+  </svg>
+  <canvas class="absolute top-0 left-0 [image-rendering:pixelated]"></canvas>
+</div>

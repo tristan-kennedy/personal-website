@@ -131,6 +131,7 @@ Each has its own `src/entries/<slug>/peek.ts`:
   hidden behind the letters.
 - **Escapism as escapism.** The page's night scene, redrawn to fit behind the title: a
   lone door, dawn through it, a road ending at another door, and twinkling stars.
+- **Ghost Energy tier list.** Blue raspberry. A row of dithered cans in flavor colours, lit from the shared sun, rising along the foot of the title and bobbing a little. One can at a time lifts and fizzes, bubbles drifting up past the title.
 - **This website.** Caution yellow. A construction crane and scaffolding over the title, swinging a
   load, with caution tape beneath, because the site is never finished.
 

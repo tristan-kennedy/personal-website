@@ -1,0 +1,355 @@
+---
+import Can from "./Can.astro";
+import GhostFigure from "./GhostFigure.astro";
+import { tierInk, type Can as CanData } from "./cans";
+import { ranked, tierColours, unranked } from "./flavors";
+
+interface Props {
+  cans: CanData[];
+  date: string;
+  keywords: string[];
+}
+
+const { cans, date, keywords } = Astro.props;
+const byId = new Map(cans.map((can) => [can.id, can]));
+const mono = "font-mono text-[clamp(13px,1vw,16px)]/[1.8]";
+const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
+---
+
+<div data-log class="relative bg-charcoal text-paper">
+  <div class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] phone:block">
+    <div
+      data-stage
+      data-idle
+      aria-hidden="true"
+      class="sticky top-0 h-dvh overflow-hidden bg-(--flood) text-(--ink) transition-[background-color,color] duration-500 ease-soft phone:z-20 phone:h-[46dvh]"
+      style="--flood:#2f6bff;--ink:#f2f0e9"
+    >
+      <GhostFigure
+        name="log"
+        colour="#f2f0e9"
+        eye="#2f6bff"
+        x={0.5}
+        y={0.62}
+        scale={0.9}
+        class="absolute inset-[4%] transition-opacity duration-500 [[data-stage]:not([data-idle])_&]:opacity-60"
+      />
+      <p
+        data-stage-tier
+        class="absolute -top-[4%] right-[2%] font-display text-[min(64dvh,40vw)]/[0.8] font-extrabold text-transparent opacity-0 transition-[opacity,translate] duration-500 ease-soft [-webkit-text-stroke:clamp(2px,0.3vw,5px)_var(--ink)] phone:text-[34dvh] [[data-stage]:not([data-idle])_&]:opacity-100"
+      >
+      </p>
+      <img
+        data-stage-photo
+        alt=""
+        class="absolute bottom-[19%] left-[36%] h-[56dvh] w-auto -translate-x-1/2 -rotate-6 opacity-0 drop-shadow-[0_28px_30px_rgb(0_0_0/0.4)] transition-[opacity,translate,rotate] duration-500 ease-soft phone:bottom-[8%] phone:left-[30%] phone:h-[34dvh] [[data-stage]:not([data-idle])_&]:opacity-100"
+      />
+      <div
+        class="absolute inset-x-[clamp(24px,3vw,56px)] bottom-[clamp(20px,3dvh,40px)] opacity-0 transition-opacity duration-500 phone:right-4 phone:bottom-4 phone:left-auto [[data-stage]:not([data-idle])_&]:opacity-100"
+      >
+        <p
+          data-stage-name
+          class="font-display text-[clamp(40px,4.4vw,92px)]/[0.88] font-extrabold tracking-[-0.02em] uppercase phone:hidden"
+        >
+        </p>
+        <p
+          class="mt-3 flex flex-wrap items-center gap-2 font-mono text-[13px] tracking-[0.12em] uppercase phone:mt-0"
+        >
+          <span
+            data-stage-place
+            class="bg-charcoal px-2 py-0.5 text-paper phone:hidden"></span>
+          <span
+            data-stage-status
+            class="bg-paper px-2 py-0.5 text-charcoal empty:hidden"></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="relative px-[clamp(24px,3.6vw,72px)]">
+      <header
+        class="flex min-h-dvh flex-col justify-between pt-(--col-inset) pb-[clamp(40px,6vw,96px)] phone:min-h-0 phone:pt-8"
+      >
+        <p class:list={[mono, "flex justify-between gap-6 text-muted"]}>
+          <a
+            class="text-paper link phone:inline-flex phone:min-h-11 phone:items-center"
+            href="/index/"
+          >
+            $ cd ..
+          </a>
+          <span class="phone:hidden">
+            <time datetime={date}>{date}</time>
+            {` ${keywords.join(" ").toLowerCase()}`}
+          </span>
+        </p>
+        <div class="phone:mt-10">
+          <h1>
+            <span
+              class="block font-display text-[min(15vw,40dvh)]/[0.8] font-extrabold tracking-[-0.035em] uppercase motion-safe:animate-wipe-left phone:text-[calc((100vw-48px)/2.6)]"
+            >
+              Ghost
+            </span>
+            <span
+              class="mt-[0.2em] block font-serif text-[clamp(34px,3.6vw,72px)]/[1] tracking-[-0.02em] motion-safe:animate-wipe-right"
+            >
+              Energy, ranked
+            </span>
+          </h1>
+          <p
+            class="mt-[clamp(20px,2.4vw,40px)] max-w-[24em] font-serif text-[clamp(20px,1.6vw,28px)]/[1.3] tracking-[-0.01em] motion-safe:animate-enter-rise"
+          >
+            A tasting log. Every Ghost Energy flavor I’ve had, best first, with
+            what I think of it.
+          </p>
+        </div>
+      </header>
+
+      {
+        ranked
+          .filter((row) => row.flavors.length)
+          .map(({ tier, flavors: row }) => (
+            <section
+              aria-labelledby={`log-${tier}`}
+              class="pb-[clamp(48px,6vw,112px)]"
+              data-reveal
+            >
+              <h2
+                id={`log-${tier}`}
+                class="mb-[clamp(16px,2vw,32px)] flex items-end gap-4 border-b border-rule pb-3"
+              >
+                <span
+                  class="grid size-[clamp(64px,6vw,112px)] place-items-center font-display text-[clamp(52px,5vw,96px)]/[1] font-extrabold reveal unrevealed:[clip-path:inset(0_100%_0_0)]"
+                  style={`background:${tierColours[tier]};color:${tierInk[tier] === "charcoal" ? "#292824" : "#f2f0e9"}`}
+                >
+                  <span class="sr-only">Tier </span>
+                  {tier}
+                </span>
+              </h2>
+              <ol>
+                {row.map((flavor) => {
+                  const can = byId.get(flavor.id)!;
+                  return (
+                    <li data-entry={can.id} class="group/entry">
+                      <button
+                        type="button"
+                        data-can={can.id}
+                        class="grid w-full cursor-pointer grid-cols-[2.6em_clamp(40px,3.4vw,60px)_1fr] items-start gap-x-[clamp(12px,1.4vw,24px)] py-[clamp(16px,1.8vw,28px)] text-left transition-[background-color] duration-300 group-data-active/entry:bg-paper/[0.06] hover:bg-paper/[0.04]"
+                      >
+                        <span class="pt-1 font-mono text-[13px] tracking-[0.08em] text-muted">
+                          #{String(can.rank).padStart(2, "0")}
+                        </span>
+                        <Can id={can.id} name="" sizes="60px" />
+                        <span class="min-w-0">
+                          <span class="block font-display text-[clamp(30px,2.8vw,52px)]/[0.92] font-extrabold tracking-[-0.01em] uppercase">
+                            {can.name}
+                          </span>
+                          <span class="mt-2 block max-w-[30em] text-[clamp(16px,1.2vw,19px)]/[1.55]">
+                            {can.review}
+                          </span>
+                          {can.status && (
+                            <span class="mt-2 block font-mono text-[13px] tracking-[0.12em] text-muted uppercase">
+                              {[
+                                statusTag[can.status],
+                                can.with && `with ${can.with}`,
+                              ]
+                                .filter(Boolean)
+                                .join(", ")}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ))
+      }
+
+      <section
+        aria-labelledby="log-untried"
+        class="pb-(--section-space)"
+        data-reveal
+      >
+        <h2
+          id="log-untried"
+          class="mb-[clamp(16px,2vw,32px)] border-b border-rule pb-3 font-serif text-[clamp(36px,4vw,72px)]/[1.04] tracking-[-0.02em]"
+        >
+          Haven’t tried yet
+        </h2>
+        <ul
+          class="grid grid-cols-[repeat(auto-fill,minmax(clamp(48px,4.4vw,72px),1fr))] items-end gap-x-3 gap-y-5"
+        >
+          {
+            unranked.map((flavor) => (
+              <li data-entry={flavor.id}>
+                <button
+                  type="button"
+                  data-can={flavor.id}
+                  class="group block w-full cursor-pointer"
+                  aria-label={`${flavor.name}, not tried yet`}
+                >
+                  <Can
+                    id={flavor.id}
+                    name=""
+                    sizes="72px"
+                    class:list={[
+                      "transition-[translate,rotate] duration-300 ease-soft group-hover:-translate-y-[6%] group-hover:-rotate-6",
+                    ]}
+                  />
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script type="application/json" data-cans set:html={JSON.stringify(cans)} />
+</div>
+
+<script>
+  import {
+    inkHex,
+    onPreview,
+    placeLine,
+    prefersStill,
+    readCans,
+    statusLine,
+  } from "./client";
+  import { followPointer, mountFigure } from "./ghost";
+
+  const root = document.querySelector<HTMLElement>("[data-log]");
+  if (root) {
+    const cans = readCans(root);
+    const byId = new Map(cans.map((can) => [can.id, can]));
+    const total = cans.filter((can) => can.rank).length;
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+    const field = (name: string) =>
+      stage.querySelector<HTMLElement>(`[data-stage-${name}]`)!;
+    const ghost = mountFigure(root, "log");
+    followPointer(ghost, stage);
+
+    const blend = (a: string, b: string, t: number) => {
+      const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+      const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+      return `#${pa
+        .map((v, i) =>
+          Math.round(v + (pb[i] - v) * t)
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("")}`;
+    };
+
+    const flood = (colour: string, ink: string, ghostShare = 0.22) => {
+      stage.style.setProperty("--flood", colour);
+      stage.style.setProperty("--ink", ink);
+      ghost.set({
+        colour: blend(colour, ink, ghostShare),
+        eye: ghostShare > 0.5 ? colour : ink,
+      });
+    };
+
+    let active: string | undefined;
+    const show = (id: string) => {
+      const can = byId.get(id)!;
+      delete stage.dataset.idle;
+      const ink = inkHex(can.ink);
+      flood(can.colour, ink);
+      const photo = field("photo") as HTMLImageElement;
+      if (!photo.src.endsWith(can.large)) photo.src = can.large;
+      photo.alt = can.name;
+      field("tier").textContent = can.tier ?? "?";
+      field("place").textContent = placeLine(can, total);
+      field("name").textContent = can.name;
+      field("status").textContent = statusLine(can);
+      root
+        .querySelectorAll("[data-entry]")
+        .forEach((entry) =>
+          entry instanceof HTMLElement && entry.dataset.entry === id
+            ? (entry.dataset.active = "")
+            : delete (entry as HTMLElement).dataset.active,
+        );
+    };
+
+    // idle: the backdrop flickers through the lineup like a fridge light
+    const lineup = [
+      ...cans.filter((can) => can.rank).sort((a, b) => a.rank! - b.rank!),
+      ...cans.filter((can) => !can.rank),
+    ];
+    let tick = 0;
+    const idle = () => {
+      if (!stage.hasAttribute("data-idle")) return;
+      const can = lineup[tick++ % lineup.length];
+      flood(can.colour, inkHex(can.ink), 0.9);
+    };
+    idle();
+    if (!prefersStill()) setInterval(idle, 1400);
+
+    // the entry nearest the middle of the screen takes the stage
+    const entries = [...root.querySelectorAll<HTMLElement>("[data-entry]")];
+    const header = root.querySelector("header")!;
+    let queued = false;
+    let previewing: string | undefined;
+    const follow = () => {
+      queued = false;
+      if (previewing) return;
+      const middle =
+        innerHeight * (matchMedia("(max-width: 700px)").matches ? 0.68 : 0.5);
+      if (header.getBoundingClientRect().bottom > middle) {
+        if (!stage.hasAttribute("data-idle")) {
+          stage.dataset.idle = "";
+          active = undefined;
+          entries.forEach((entry) => delete entry.dataset.active);
+          idle();
+        }
+        return;
+      }
+      let nearest: HTMLElement | undefined;
+      let distance = Infinity;
+      for (const entry of entries) {
+        const box = entry.getBoundingClientRect();
+        const d = Math.abs(box.top + box.height / 2 - middle);
+        if (d < distance) {
+          distance = d;
+          nearest = entry;
+        }
+      }
+      if (nearest && nearest.dataset.entry !== active) {
+        active = nearest.dataset.entry;
+        show(active!);
+      }
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(follow);
+      },
+      { passive: true },
+    );
+
+    onPreview(
+      root,
+      (id, via) => {
+        if (via === "focus") previewing = id;
+        show(id);
+      },
+      () => {
+        previewing = undefined;
+        if (active) show(active);
+        else stage.dataset.idle = "";
+      },
+    );
+    root.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLElement>(
+        "[data-can]",
+      );
+      if (!button) return;
+      active = button.dataset.can;
+      show(active!);
+    });
+  }
+</script>
