@@ -193,8 +193,7 @@ if isinstance(action_payload, dict):
               "absolute bottom-[0.54em] left-[1.68em] size-[1.9em] [background-image:var(--talk)] motion-safe:animate-[dipsy-frames_2.4s_steps(24,jump-none)_infinite,dipsy-settle_1ms_4.8s_forwards]",
             ]}
             style={strips}
-          >
-          </div>
+          ></div>
 
           <div
             class="absolute bottom-[2.28em] left-[2.66em] w-0 phone:right-0 phone:left-auto phone:w-full"
@@ -213,7 +212,8 @@ if isinstance(action_payload, dict):
                   d="M1 0 L12 12 L23 0"
                   fill="#f4f7d0"
                   stroke="#5c7c2f"
-                  stroke-width="2"></path>
+                  stroke-width="2"
+                ></path>
               </svg>
             </p>
           </div>
@@ -241,21 +241,19 @@ if isinstance(action_payload, dict):
             Contents
           </p>
           <ol class="border-t border-rule">
-            {
-              sections.map(({ id, lines }, index) => (
-                <li class="border-b border-rule">
-                  <a
-                    href={`#${id}`}
-                    class="flex min-h-11 items-baseline gap-3 py-2.5 text-[17px]/[1.35]"
-                  >
-                    <span class="font-mono text-[15px] text-muted">
-                      {index + 1}
-                    </span>
-                    <span class="link">{lines.join(" ")}</span>
-                  </a>
-                </li>
-              ))
-            }
+            {sections.map(({ id, lines }, index) => <li
+              class="border-b border-rule"
+            >
+              <a
+                href={`#${id}`}
+                class="flex min-h-11 items-baseline gap-3 py-2.5 text-[17px]/[1.35]"
+              >
+                <span class="font-mono text-[15px] text-muted">
+                  {index + 1}
+                </span>
+                <span class="link">{lines.join(" ")}</span>
+              </a>
+            </li>)}
           </ol>
         </nav>
         <div class:list={[prose, headingGap, "row-start-2"]}>
@@ -346,13 +344,11 @@ if isinstance(action_payload, dict):
           <p>That led to four hard rules:</p>
         </div>
         <ul class="col-span-4 mt-[clamp(32px,4vw,64px)] border-t border-rule">
-          {
-            rules.map((rule) => (
-              <li class="border-b border-rule py-[clamp(18px,2vw,32px)] pr-[25%] pl-[calc(25%+var(--col-inset))] font-serif text-[clamp(26px,3vw,50px)]/[1.15] tracking-[-0.015em] text-balance phone:px-0">
-                {rule}
-              </li>
-            ))
-          }
+          {rules.map((rule) => <li
+            class="border-b border-rule py-[clamp(18px,2vw,32px)] pr-[25%] pl-[calc(25%+var(--col-inset))] font-serif text-[clamp(26px,3vw,50px)]/[1.15] tracking-[-0.015em] text-balance phone:px-0"
+          >
+            {rule}
+          </li>)}
         </ul>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
@@ -400,19 +396,21 @@ if isinstance(action_payload, dict):
           </p>
         </div>
         <dl class="col-span-4 mt-[clamp(32px,4vw,64px)] border-t border-rule">
-          {
-            owners.map(([folder, job, detail]) => (
-              <div class="grid grid-cols-4 items-baseline border-b border-rule py-3.5 phone:block">
-                <dt class="font-mono text-[16px] text-muted">{folder}</dt>
-                <dd class="col-span-1 pl-(--col-inset) font-display text-[clamp(26px,2.4vw,40px)]/[1.1] font-extrabold uppercase phone:mt-1 phone:pl-0">
-                  {job}
-                </dd>
-                <dd class="col-span-2 pl-(--col-inset) text-[17px]/[1.5] phone:mt-1 phone:pl-0">
-                  {detail}
-                </dd>
-              </div>
-            ))
-          }
+          {owners.map(([folder, job, detail]) => <div
+            class="grid grid-cols-4 items-baseline border-b border-rule py-3.5 phone:block"
+          >
+            <dt class="font-mono text-[16px] text-muted">{folder}</dt>
+            <dd
+              class="col-span-1 pl-(--col-inset) font-display text-[clamp(26px,2.4vw,40px)]/[1.1] font-extrabold uppercase phone:mt-1 phone:pl-0"
+            >
+              {job}
+            </dd>
+            <dd
+              class="col-span-2 pl-(--col-inset) text-[17px]/[1.5] phone:mt-1 phone:pl-0"
+            >
+              {detail}
+            </dd>
+          </div>)}
         </dl>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
@@ -484,16 +482,14 @@ if isinstance(action_payload, dict):
         <ul
           class="col-span-2 col-start-2 mt-6 max-w-[68ch] pl-(--col-inset) phone:pl-0"
         >
-          {
-            actions.map(([id, detail]) => (
-              <li class="grid grid-cols-2 items-baseline gap-x-6 border-b border-rule py-2.5 first:border-t phone:block">
-                <code class="font-mono text-[16px]">{id}</code>
-                <span class="text-[16px]/[1.5] text-muted phone:block">
-                  {detail}
-                </span>
-              </li>
-            ))
-          }
+          {actions.map(([id, detail]) => <li
+            class="grid grid-cols-2 items-baseline gap-x-6 border-b border-rule py-2.5 first:border-t phone:block"
+          >
+            <code class="font-mono text-[16px]">{id}</code>
+            <span class="text-[16px]/[1.5] text-muted phone:block">
+              {detail}
+            </span>
+          </li>)}
         </ul>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
@@ -556,8 +552,8 @@ if isinstance(action_payload, dict):
             decided, and the wiring is there. The contract has seven animations,
             and the state machine knows nine. The sprite folder has two:{" "}
             <code class={code}>idle</code> and <code class={code}>talk</code>,
-            24 frames each. Ask for <code class={code}>laugh</code> and Dipsy falls
-            back on what it’s got.
+            24 frames each. Ask for <code class={code}>laugh</code> and Dipsy
+            falls back on what it’s got.
           </p>
         </div>
         <figure
@@ -568,30 +564,28 @@ if isinstance(action_payload, dict):
             aria-label="The seven animations in the contract. Idle and talk have sprites. Walk, laugh, surprised, sad, and excited don't."
             style={strips}
           >
-            {
-              poses.map(({ name, drawn }, index) => (
-                <li
-                  class:list={[
-                    index < 2 ? "phone:col-span-3" : "phone:col-span-2",
-                  ]}
-                >
-                  <div class="box-content aspect-[1/0.883] overflow-hidden border-b-[clamp(6px,0.8vw,14px)] border-charcoal">
-                    {drawn ? (
-                      <div
-                        class:list={[sprite, moving, "aspect-square"]}
-                        style={`background-image:var(--${name})`}
-                      />
-                    ) : (
-                      <div class="aspect-square text-muted [mask:var(--idle)_0_0/2400%_100%_no-repeat] dither-fill" />
-                    )}
-                  </div>
-                  <p class="mt-3 font-mono text-[15px]/[1.4]">{name}</p>
-                  <p class="text-[15px]/[1.4] text-muted">
-                    {drawn ? "24 frames" : "no sprite"}
-                  </p>
-                </li>
-              ))
-            }
+            {poses.map(({ name, drawn }, index) => <li
+              class:list={[index < 2 ? "phone:col-span-3" : "phone:col-span-2"]}
+            >
+              <div
+                class="box-content aspect-[1/0.883] overflow-hidden border-b-[clamp(6px,0.8vw,14px)] border-charcoal"
+              >
+                {drawn ? (
+                  <div
+                    class:list={[sprite, moving, "aspect-square"]}
+                    style={`background-image:var(--${name})`}
+                  />
+                ) : (
+                  <div
+                    class="aspect-square text-muted [mask:var(--idle)_0_0/2400%_100%_no-repeat] dither-fill"
+                  />
+                )}
+              </div>
+              <p class="mt-3 font-mono text-[15px]/[1.4]">{name}</p>
+              <p class="text-[15px]/[1.4] text-muted">
+                {drawn ? "24 frames" : "no sprite"}
+              </p>
+            </li>)}
           </ul>
         </figure>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
@@ -604,40 +598,36 @@ if isinstance(action_payload, dict):
         <ul
           class="col-span-4 mt-[clamp(32px,4vw,64px)] grid grid-cols-4 gap-x-[clamp(12px,1.6vw,28px)] gap-y-8 phone:grid-cols-2"
         >
-          {
-            Object.entries(BUBBLES).map(
-              ([name, { fill, edge, ink, hold, instant, dashed }]) => (
-                <li>
-                  <div
-                    class:list={[
-                      bubbleFont,
-                      "relative rounded-xl border-2 px-4 py-3 text-[clamp(15px,1.15vw,19px)]/[1.35]",
-                    ]}
-                    style={`background:${fill};border-color:${edge};color:${ink};border-style:${dashed ? "dashed" : "solid"}`}
-                  >
-                    <p class="font-bold">{name}</p>
-                    <p>
-                      {instant ? "instant" : "staged"},{" "}
-                      {(hold / 1000).toFixed(1)}s hold
-                    </p>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 14"
-                      class="absolute top-full left-6 -mt-0.5 h-3.5 w-6"
-                    >
-                      <path
-                        d="M1 0 L12 12 L23 0"
-                        fill={fill}
-                        stroke={edge}
-                        stroke-width="2"
-                        stroke-dasharray={dashed ? "5 3" : undefined}
-                      />
-                    </svg>
-                  </div>
-                </li>
-              ),
-            )
-          }
+          {Object.entries(BUBBLES).map(
+            ([name, { fill, edge, ink, hold, instant, dashed }]) => <li>
+              <div
+                class:list={[
+                  bubbleFont,
+                  "relative rounded-xl border-2 px-4 py-3 text-[clamp(15px,1.15vw,19px)]/[1.35]",
+                ]}
+                style={`background:${fill};border-color:${edge};color:${ink};border-style:${dashed ? "dashed" : "solid"}`}
+              >
+                <p class="font-bold">{name}</p>
+                <p>
+                  {instant ? "instant" : "staged"},{" "}
+                  {(hold / 1000).toFixed(1)}s hold
+                </p>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 14"
+                  class="absolute top-full left-6 -mt-0.5 h-3.5 w-6"
+                >
+                  <path
+                    d="M1 0 L12 12 L23 0"
+                    fill={fill}
+                    stroke={edge}
+                    stroke-width="2"
+                    stroke-dasharray={dashed ? "5 3" : undefined}
+                  />
+                </svg>
+              </div>
+            </li>,
+          )}
         </ul>
         <div class:list={[prose, "mt-[clamp(32px,4vw,64px)]"]}>
           <p>
@@ -654,10 +644,11 @@ if isinstance(action_payload, dict):
         <div class:list={[prose, headingGap]}>
           <p>
             On the release side, a version bump on{" "}
-            <code class={code}>main</code> runs the packaging tests, builds an Inno
-            Setup installer, smoke-tests it, and publishes with curated notes. The
-            installer is about 35 MB. It then downloads the 5.7 GB model and the llama.cpp
-            runtime during setup, which keeps the release to a single file.
+            <code class={code}>main</code> runs the packaging tests, builds an
+            Inno Setup installer, smoke-tests it, and publishes with curated
+            notes. The installer is about 35 MB. It then downloads the 5.7 GB
+            model and the llama.cpp runtime during setup, which keeps the
+            release to a single file.
           </p>
           <p>
             It’s easy to overestimate a local LLM in a hand-tuned dev
@@ -680,17 +671,16 @@ if isinstance(action_payload, dict):
         <div class="col-span-3 pl-(--col-inset) phone:pl-0">
           <p class={mono}>$ git log --reverse --format="%ad %s" --date=short</p>
           <ol class:list={[mono, "mt-2 text-muted"]}>
-            {
-              commits.map(([day, subject]) => (
-                <li class="grid grid-cols-[11ch_1fr] gap-x-2">
-                  <time datetime={day}>{day}</time>
-                  <span class="text-paper">{subject}</span>
-                </li>
-              ))
-            }
+            {commits.map(([day, subject]) => <li
+              class="grid grid-cols-[11ch_1fr] gap-x-2"
+            >
+              <time datetime={day}>{day}</time>
+              <span class="text-paper">{subject}</span>
+            </li>)}
           </ol>
           <p class:list={[mono, "mt-2"]}>
-            $ <span
+            $
+            <span
               aria-hidden="true"
               class="inline-block h-[1.05em] w-[0.6em] translate-y-[0.18em] bg-paper motion-safe:animate-blink"
             ></span>
@@ -777,8 +767,7 @@ if isinstance(action_payload, dict):
           "absolute right-(--gutter) bottom-[calc(var(--size)*-0.117)] size-(--size) [background-image:var(--idle)] [--size:clamp(128px,15vw,256px)]",
         ]}
         style={strips}
-      >
-      </div>
+      ></div>
     </div>
   </article>
 
@@ -798,7 +787,8 @@ if isinstance(action_payload, dict):
         moving,
         "pointer-events-none absolute -top-[15px] -left-[43px] size-[128px] [background-image:var(--idle)] data-[talking=true]:[background-image:var(--talk)] min-[701px]:-top-[30px] min-[701px]:-left-[86px] min-[701px]:size-[256px]",
       ]}
-      style={strips}></span>
+      style={strips}
+    ></span>
   </button>
 
   <div
@@ -813,7 +803,8 @@ if isinstance(action_payload, dict):
       <span data-shown></span><span
         data-rest
         aria-hidden="true"
-        class="invisible"></span>
+        class="invisible"
+      ></span>
     </p>
     <span
       data-tail

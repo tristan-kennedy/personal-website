@@ -58,35 +58,7 @@ const side = place.serif ? "deck:self-end deck:text-right" : "deck:self-start";
       aria-hidden="true"
     >
       <span class:list={["dither-text [transition:color_0.3s_ease]", side]}
-        >{
-          stacked
-            ? words.map((word, i) =>
-                i ? (
-                  <>
-                    <br />
-                    {word}
-                  </>
-                ) : (
-                  word
-                ),
-              )
-            : title
-        }</span
-      >
-      <span class="invisible"
-        ><EntryMeta entry={entry} slide={slide} right={place.serif} /></span
-      >
-    </span>
-    <h2
-      class:list={[
-        oneWord && "list:whitespace-nowrap",
-        side,
-        "pointer-events-auto relative z-1 inline font-[inherit] text-[length:inherit]/[inherit] tracking-[inherit] [-webkit-text-stroke:0_var(--color-charcoal)] [paint-order:stroke_fill] [transition:color_0.3s_ease] in-data-dimmed:not-in-data-active:text-(--dimmed) in-[[data-index]:has([data-row]>canvas)]:[-webkit-text-stroke-width:0.05em]",
-      ]}
-      data-title
-    >
-      {
-        stacked
+        >{stacked
           ? words.map((word, i) =>
               i ? (
                 <>
@@ -97,8 +69,32 @@ const side = place.serif ? "deck:self-end deck:text-right" : "deck:self-start";
                 word
               ),
             )
-          : title
-      }
+          : title}</span
+      >
+      <span class="invisible"
+        ><EntryMeta entry={entry} slide={slide} right={place.serif}
+      /></span>
+    </span>
+    <h2
+      class:list={[
+        oneWord && "list:whitespace-nowrap",
+        side,
+        "pointer-events-auto relative z-1 inline font-[inherit] text-[length:inherit]/[inherit] tracking-[inherit] [-webkit-text-stroke:0_var(--color-charcoal)] [paint-order:stroke_fill] [transition:color_0.3s_ease] in-data-dimmed:not-in-data-active:text-(--dimmed) in-[[data-index]:has([data-row]>canvas)]:[-webkit-text-stroke-width:0.05em]",
+      ]}
+      data-title
+    >
+      {stacked
+        ? words.map((word, i) =>
+            i ? (
+              <>
+                <br />
+                {word}
+              </>
+            ) : (
+              word
+            ),
+          )
+        : title}
     </h2>
     <EntryMeta entry={entry} slide={slide} right={place.serif} />
   </a>

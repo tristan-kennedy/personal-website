@@ -1,0 +1,3 @@
+.agents/
+*.webp.json
+pnpm-lock.yaml

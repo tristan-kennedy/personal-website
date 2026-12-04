@@ -39,30 +39,20 @@ const markup = ({ text, mark }: { text: string; mark?: number }) =>
   <p
     class="col-[3/5] row-[1/3] max-w-[44ch] pl-(--col-inset) text-body/[1.65] text-pretty text-ink-muted reveal [--delay:0.15s] phone:col-1 phone:row-auto phone:pl-0 phone:text-[17px] unrevealed:opacity-0"
   >
-    {
-      sprawl.map((item) => (
-        <span class:list={[item.sure && "text-charcoal"]}>
-          <Fragment set:html={markup(item)} />
-        </span>
-      ))
-    }
+    {sprawl.map((item) => <span class:list={[item.sure && "text-charcoal"]}>
+      <Fragment set:html={markup(item)} />
+    </span>)}
   </p>
-  {
-    notes.length > 0 && (
-      <ol
-        class="col-[1/3] row-2 grid max-w-[40ch] gap-y-3 self-end pr-(--col-inset) text-[15px]/[1.5] text-ink-muted reveal [--delay:0.3s] phone:col-1 phone:row-auto phone:pr-0 unrevealed:opacity-0"
-        aria-label="Notes"
-      >
-        {notes.map((item) => (
-          <li
-            id={`tldr-note-${item.mark}`}
-            class="grid grid-cols-[3ch_minmax(0,1fr)]"
-          >
-            <span class="font-mono text-[13px]">{item.mark}</span>
-            <span>{item.note}</span>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+  {notes.length > 0 && <ol
+    class="col-[1/3] row-2 grid max-w-[40ch] gap-y-3 self-end pr-(--col-inset) text-[15px]/[1.5] text-ink-muted reveal [--delay:0.3s] phone:col-1 phone:row-auto phone:pr-0 unrevealed:opacity-0"
+    aria-label="Notes"
+  >
+    {notes.map((item) => <li
+      id={`tldr-note-${item.mark}`}
+      class="grid grid-cols-[3ch_minmax(0,1fr)]"
+    >
+      <span class="font-mono text-[13px]">{item.mark}</span>
+      <span>{item.note}</span>
+    </li>)}
+  </ol>}
 </section>

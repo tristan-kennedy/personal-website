@@ -1,3 +1,10 @@
+export const site = {
+  name: "Tristan Kennedy",
+  origin: "https://tristan-kennedy.com",
+  description:
+    "Projects, writing, trips, and other things I’ve spent time on. A personal archive by Tristan Kennedy.",
+};
+
 export const now = {
   place: "Rogers, Arkansas",
   coordinates: { lat: 36.33, lon: -94.12 },
@@ -29,6 +36,7 @@ export const moves = [
 export const links = {
   email: "mailto:hello@tristan-kennedy.com",
   resume: "/resume.pdf",
+  feed: "/rss.xml",
   profiles: [
     { label: "GitHub", href: "https://github.com/tristan-kennedy" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/tristandkennedy/" },

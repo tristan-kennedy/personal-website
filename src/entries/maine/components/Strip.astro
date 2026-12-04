@@ -31,26 +31,22 @@ const { label, frames } = Astro.props;
     role="group"
     aria-label={label}
   >
-    {
-      frames.map(({ src, alt, time }, i) => (
-        <div
-          class="flex-none snap-start reveal unrevealed:translate-x-12 unrevealed:opacity-0"
-          style={`--delay: ${Math.min(i, 5) * 0.08}s`}
-        >
-          <Image
-            src={src}
-            alt={alt}
-            widths={[480, 800, 1200].filter((w) => w <= src.width)}
-            sizes="(max-width: 700px) 72vw, 34vw"
-            quality={85}
-            loading="lazy"
-            class="block h-[min(72vh,calc(52*var(--vw)))] w-auto bg-white/5 phone:h-[60vh]"
-          />
-          <p class="mt-2 font-mono text-[12px] tracking-[0.08em] text-paper/55">
-            {time}
-          </p>
-        </div>
-      ))
-    }
+    {frames.map(({ src, alt, time }, i) => <div
+      class="flex-none snap-start reveal unrevealed:translate-x-12 unrevealed:opacity-0"
+      style={`--delay: ${Math.min(i, 5) * 0.08}s`}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        widths={[480, 800, 1200].filter((w) => w <= src.width)}
+        sizes="(max-width: 700px) 72vw, 34vw"
+        quality={85}
+        loading="lazy"
+        class="block h-[min(72vh,calc(52*var(--vw)))] w-auto bg-white/5 phone:h-[60vh]"
+      />
+      <p class="mt-2 font-mono text-[12px] tracking-[0.08em] text-paper/55">
+        {time}
+      </p>
+    </div>)}
   </div>
 </figure>

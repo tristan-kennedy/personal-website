@@ -19,9 +19,7 @@ const { date, keywords } = entry.data;
 >
   {slide && <span>{slide}</span>}
   <time datetime={date}>{date}</time>
-  {
-    keywords.map((keyword, i) => (
-      <span class:list={[i > 0 && "deck:hidden"]}>{keyword.toLowerCase()}</span>
-    ))
-  }
+  {keywords.map((keyword, i) => <span class:list={[i > 0 && "deck:hidden"]}
+    >{keyword.toLowerCase()}</span
+  >)}
 </span>

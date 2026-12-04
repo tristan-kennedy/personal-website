@@ -1,14 +1,13 @@
 ---
 import HeroGlobe from "./HeroGlobe.astro";
-import StatusStrip from "./StatusStrip.astro";
 ---
 
 <header
-  class="relative px-(--gutter) pt-[clamp(40px,4.4vw,72px)] pb-0 motion-safe:overflow-x-clip phone:flex phone:min-h-svh phone:flex-col phone:pt-[60px]"
+  class="relative flex min-h-svh flex-col px-(--gutter) pt-[clamp(40px,4.4vw,72px)] [--name:clamp(calc(21*var(--vw)),calc((100svh_-_clamp(290px,calc(17vw_+_80px),340px))/1.6),calc(27*var(--vw)))] motion-safe:overflow-x-clip phone:pt-[60px]"
 >
   <HeroGlobe />
   <h1
-    class="relative isolate z-1 text-[calc(23*var(--vw))]/[0.8] tracking-[-0.035em] phone:text-[calc((100vw-2*var(--gutter))/2.95)]/[0.85] phone:tracking-[-0.025em]"
+    class="relative isolate z-1 text-(length:--name)/[0.8] tracking-[-0.035em] phone:text-[calc((100vw-2*var(--gutter))/2.95)]/[0.85] phone:tracking-[-0.025em]"
     aria-label="Tristan Douglas Kennedy"
   >
     <span
@@ -18,31 +17,28 @@ import StatusStrip from "./StatusStrip.astro";
       TRISTAN
     </span>
     <span
-      class="absolute top-[31%] left-[48%] z-1 font-script text-[0.52em]/[1.1] tracking-normal text-charcoal paper-outline-[2.4px] motion-safe:animate-write-in phone:top-[30%] phone:left-[45%] phone:text-[0.59em] phone:[-webkit-text-stroke-width:1.2px]"
+      class="absolute top-[34%] left-[3.21em] z-1 font-script text-[0.52em]/[1.1] tracking-normal text-charcoal paper-outline-[2.4px] motion-safe:animate-write-in phone:top-[30%] phone:left-[45%] phone:text-[0.59em] phone:[-webkit-text-stroke-width:1.2px]"
       aria-hidden="true"
     >
       Douglas
     </span>
     <span
-      class="ml-0 block font-serif text-[0.6em]/[1.55] tracking-[-0.02em] whitespace-nowrap not-italic motion-safe:animate-wipe-right phone:text-[0.68em]/[1.45]"
+      class="block font-serif text-[0.6em]/[1.3] tracking-[-0.02em] whitespace-nowrap not-italic motion-safe:animate-wipe-right phone:text-[0.68em]/[1.45]"
       aria-hidden="true"
     >
       KENNEDY
     </span>
   </h1>
-  <StatusStrip />
   <div
-    class="grid grid-cols-4 items-start pt-8 pb-12 motion-safe:animate-enter-rise-late phone:block phone:pt-6 phone:pb-9"
+    class="relative z-1 mt-auto max-w-[min(calc(40*var(--vw)),62ch)] pt-8 pb-[clamp(28px,3vw,48px)] motion-safe:animate-enter-rise-late phone:max-w-none phone:pt-6 phone:pb-9"
   >
-    <p
-      class="col-[1/4] max-w-[62ch] pr-[calc(6*var(--vw))] text-body/[1.65] phone:text-[17px]"
-    >
+    <p class="text-body/[1.65] text-pretty phone:text-[17px]">
       Projects, writing, trips, and other things I’ve spent time on. This site
       keeps them in one place, with a few selections below and a full index for
       browsing the rest.
     </p>
     <nav
-      class="flex flex-col items-start gap-1 pl-(--col-inset) text-body phone:mt-4 phone:flex-row phone:gap-7 phone:pl-0 phone:text-[17px] [&_a]:block [&_a]:min-h-11 [&_a]:py-2.5 [&_a]:link [&_a]:underline-offset-[0.25em]"
+      class="mt-4 flex gap-8 text-body phone:gap-7 phone:text-[17px] [&_a]:block [&_a]:min-h-11 [&_a]:py-2.5 [&_a]:link [&_a]:underline-offset-[0.25em]"
       aria-label="Explore the site"
     >
       <a href="/about/">About me</a>

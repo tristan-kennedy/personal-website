@@ -4,19 +4,17 @@ A static Astro site, styled with Tailwind CSS v4 and deployed to Cloudflare Work
 
 ## Stack
 
-| Concern            | Use                                     | Notes                                                                                                                     |
-| ------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Framework          | Astro (static output)                   | `.astro` components by default.                                                                                           |
-| Styling            | Tailwind CSS v4 via `@tailwindcss/vite` | Utility classes inline. No component stylesheets.                                                                         |
-| Interactive pieces | `@astrojs/react`                        | Available for future entry pages. Not used yet.                                                                           |
-| Long-form content  | `@astrojs/mdx`                          | Optional, per page. No shared article renderer.                                                                           |
-| Fonts              | `@fontsource/*`                         | Barlow Condensed 800, Marcellus 400, Mrs Saint Delafield 400. Inter, Oswald, and Nunito Sans on This website's page only. |
-| Images             | `sharp`                                 | Astro image optimisation and `scripts/dither.mjs`.                                                                        |
-| Résumé             | Typst (`typst` package)                 | `resume/` → `public/resume.pdf` on build.                                                                                 |
-| Formatting         | Prettier + astro + tailwindcss plugins  | Sorts classes. Run `npx prettier --write .`.                                                                              |
+| Concern    | Use                                     | Notes                                                                                                                                          |
+| ---------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework  | Astro (static output)                   | `.astro` components by default.                                                                                                                |
+| Styling    | Tailwind CSS v4 via `@tailwindcss/vite` | Utility classes inline. No component stylesheets.                                                                                              |
+| Fonts      | `@fontsource/*`                         | Barlow Condensed 800, Marcellus 400, Mrs Saint Delafield 400. Inter, Oswald, and Nunito Sans on This website's page only.                      |
+| Images     | `sharp`                                 | Astro image optimisation and `scripts/dither.mjs`.                                                                                             |
+| Résumé     | Typst (`typst` package)                 | `resume/` → `public/resume.pdf` on build.                                                                                                      |
+| Formatting | Prettier + astro + tailwindcss plugins  | Sorts classes. Run `npx prettier --write .`. `astroCompressHTML: "html"` matches `compressHTML: true` so formatting never adds visible spaces. |
 
 Don't add a dependency for something a few lines of browser code can do. The
-dithered imagery, clocks, ribbon, and entrances are all hand-written and tiny.
+dithered imagery, clocks, and entrances are all hand-written and tiny.
 
 ## Layout
 
@@ -40,7 +38,7 @@ src/
     about/                   About-only sections (Opener, Where, Work, Media, Tldr)
                              and the shared Blurb and SectionHeading
     home/                    Homepage-only sections and pieces
-      Hero.astro, HeroGlobe.astro, StatusStrip.astro
+      Hero.astro, HeroGlobe.astro
       About.astro, Favorites.astro, Recents.astro
       Closing.astro, DitherApple.astro
     index/                   EntryRow.astro and EntryMeta.astro (one entry per line)
@@ -50,18 +48,23 @@ src/
     index/[slug].astro       Serves each entry's own Page.astro
     about.astro              /about
     404.astro                Served by Cloudflare for any missing path
+  worker.ts                  The site Worker: Open Court, agent routes, static assets
+  agents/                    Markdown, search, MCP, and discovery files for AI agents
   lib/
     entries.ts               getEntries(), formatEntryDate()
     scatter.ts               Row tiers by age and each entry's stable placement
     hash.ts                  Stable seed from a string
     peek.ts                  Picks the active row and opens its effect
-    site.ts                  Personal details (`now`, `moves`, `links`, `work`,
+    site.ts                  Personal details (`site`, `now`, `moves`, `links`, `work`,
                              `education`, `opinions`, `questions`, the About copy
                              in `about`, the Letterboxd feed). Edit here, never inline
     history.ts               The site's git log, read once per build
     letterboxd.ts            Recent films and dithered posters, read once per build;
                              an unreachable feed yields no films, never a failed build
-    clock.ts                 Live clock shared by the ribbon and footer, and m:ss
+    feed.ts                  Build step that writes /rss.xml from every entry: title and
+                             description from its built page, date and keywords from
+                             entry.json. Linked from the footer and the page head
+    clock.ts                 Live clock for the footer, and m:ss
                              durations
     motion.ts                The reduced-motion media query
     reveal.ts                One-time section entrances
@@ -113,12 +116,36 @@ Code used by one entry stays in that entry. Nothing outside `src/entries/<slug>/
 imports from it, apart from the globs that find these three top-level files. Code that
 a second entry needs moves to `src/lib/` or `src/components/`.
 
-The one exception is Open Court's server. `wrangler.jsonc` points `main` at
-`src/entries/open-court/components/worker.ts`, which routes `/api/court` to the `Court`
-Durable Object in `court.ts`. Everything else is still served as static assets, because
-`run_worker_first` only covers `/api/*`. The room rules in `room.ts` run in both the
+The one exception is Open Court's server. The site Worker (`src/worker.ts`) imports the
+`Court` Durable Object from `court.ts` and routes `/api/court` to it. The room rules in `room.ts` run in both the
 Durable Object and the browser, which falls back to a local game against the computer
 when the server can't be reached (as under `pnpm dev`).
+
+## Worker
+
+`src/worker.ts` is the one Worker, and `wrangler.jsonc` points `main` at it. It runs
+first for every path except static files (`_astro`, `dither`, `agents`, the favicon,
+the résumé). It sends `/api/court` to Open Court's Durable Object, hands agent routes to
+`src/agents/serve.ts`, and passes everything else through to the static assets.
+
+## Agents
+
+`src/agents/` makes the site readable by AI agents.
+
+- `integration.ts` runs after `astro build`. It turns each page's `<main>` into
+  `index.md` beside its `index.html`, then writes the files `discovery.ts` builds from
+  those pages: `robots.txt` (with Content Signals), `sitemap.xml`, `llms.txt`,
+  `llms-full.txt`, the search corpus at `/agents/pages.json`, and the discovery files
+  under `/.well-known/` (API catalog, AI catalog, MCP server card, agent skills index
+  and SKILL.md, Poppy).
+- `serve.ts` handles the agent routes for the site Worker: the read-only MCP server at
+  `/mcp` (`mcp.ts`, built on `@modelcontextprotocol/sdk`), site search at
+  `/.well-known/search`, and a page's `index.md` when a request sends
+  `Accept: text/markdown`.
+- `catalog.ts` holds the tool definitions and search endpoint shared by the Worker, the
+  build, the `<meta name="agent:*">` tags in `Layout.astro`, and `webmcp.ts`, which
+  registers the same tools with WebMCP in browsers that support it.
+- The homepage's `Link` header lives in `public/_headers`.
 
 ## Styling conventions
 
@@ -144,7 +171,6 @@ Everything is Tailwind. Write utilities inline on the element. Reach for
     Stagger it with `[--delay:0.3s]` and stretch it with `[--reveal-duration:2s]`.
     The delay applies only while the section is entering (`revealing:`), so
     hover transitions stay immediate afterwards.
-  - `enhanced:` and `running:` are for the status ribbon once JavaScript takes over.
 - **Utilities**: `paper` (light surface), `link` (underline that thickens on hover
   and focus), `paper-outline-[w]` (paper text stroke under the fill),
   `paper-halo`, `dither-text` (dim dithered text fill), `dither-fill` (a

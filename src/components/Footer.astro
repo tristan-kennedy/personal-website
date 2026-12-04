@@ -26,8 +26,10 @@ const checker =
     aria-hidden="true"
   >
     <span class:list={[diamondClass, checker]}></span><span
-      class:list={[diamondClass, "bg-paper [--delay:0.07s]"]}></span><span
-      class:list={[diamondClass, checker, "[--delay:0.14s]"]}></span>
+      class:list={[diamondClass, "bg-paper [--delay:0.07s]"]}
+    ></span><span
+      class:list={[diamondClass, checker, "[--delay:0.14s]"]}
+    ></span>
   </div>
   <h2
     class:list={[
@@ -42,14 +44,10 @@ const checker =
     Barlow Condensed, Marcellus, and Mrs Saint Delafield. The dithered images
     are drawn in your browser.
   </p>
-  {
-    lastChange && (
-      <p class:list={[textClass, "mt-3.5 [--delay:0.3s]"]}>
-        Last changed {formatEntryDate(lastChange.date)}: “{lastChange.message}”.{" "}
-        {history.total} changes so far.
-      </p>
-    )
-  }
+  {lastChange && <p class:list={[textClass, "mt-3.5 [--delay:0.3s]"]}>
+    Last changed {formatEntryDate(lastChange.date)}:
+    “{lastChange.message}”.{" "} {history.total} changes so far.
+  </p>}
   <nav
     class:list={[
       pieceClass,
@@ -80,7 +78,7 @@ const checker =
     <span class="whitespace-nowrap" data-clock data-time-zone={now.timeZone}
       >{now.timeZoneName}</span
     >
-    · <a href="#main">Back to top</a>
+    · <a href={links.feed}>RSS</a> · <a href="#main">Back to top</a>
   </p>
 </footer>
 

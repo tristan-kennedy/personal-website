@@ -38,7 +38,7 @@ Cheer, Step off, and Sound sit below. On touch screens a d-pad and a Swing butto
 
 - **Court.** `components/game.ts` (loop, input, rules, CPU control), `draw.ts` (projection,
   the lit scene, sprites, HUD), `physics.ts`, `cpu.ts`, `sound.ts`.
-- **Server.** `worker.ts` routes `/api/court` to the `Court` Durable Object (`court.ts`),
+- **Server.** The site Worker (`src/worker.ts`) routes `/api/court` to the `Court` Durable Object (`court.ts`),
   which wraps `room.ts`: seats, the line, winner-stays rotation, cheers, and the score
   (`tennis.ts`). Clients send hits and positions; the player the ball is heading toward
   calls the point, and the room keeps score.

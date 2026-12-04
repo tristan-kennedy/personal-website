@@ -35,18 +35,6 @@
     }
   }
 }
-@custom-variant enhanced {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-enhanced="true"] & {
-      @slot;
-    }
-  }
-}
-@custom-variant running {
-  [data-enhanced="true"][data-running="true"] & {
-    @slot;
-  }
-}
 
 @theme {
   --color-charcoal: #292824;
@@ -115,15 +103,9 @@
       opacity: 0;
     }
   }
-  @keyframes ribbon {
-    to {
-      transform: translateX(var(--ribbon-distance, -50%));
-    }
-  }
 }
 
 @theme inline {
-  --animate-ribbon: ribbon var(--ribbon-duration, 30s) linear infinite;
   --color-muted: var(--muted);
   --color-rule: var(--rule);
 }

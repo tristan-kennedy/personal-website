@@ -159,11 +159,6 @@
         "purpose": "src/lib/reveal.ts; skipped for sections already scrolled past, removed under reduced motion."
       },
       {
-        "name": "status-ribbon",
-        "value": "36px/s linear infinite",
-        "purpose": "Loops with no hover pause, stops offscreen, still under reduced motion."
-      },
-      {
         "name": "cursor-blink",
         "value": "1s steps(1) infinite",
         "purpose": "Terminal block cursor."
@@ -184,14 +179,6 @@
       "description": "Underlined at 1px, thickening to 2px on hover and focus.",
       "html": "<a class=\"ds-link\" href=\"#\">About me</a>",
       "css": ".ds-link { color: var(--color-paper, #f2f0e9); background: var(--color-charcoal, #292824); font: 400 clamp(18px, 1.4vw, 22px)/1.65 Arial, Helvetica, sans-serif; text-decoration: underline 1px; text-underline-offset: 0.22em; padding: 4px 8px; } .ds-link:hover, .ds-link:focus-visible { text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }"
-    },
-    {
-      "name": "Status ribbon",
-      "kind": "custom",
-      "refersTo": "status-ribbon",
-      "description": "A 14px line between two rules: clock, listening, place, working on.",
-      "html": "<div class=\"ds-ribbon\"><span>5:17 PM CDT</span><span>—</span><span>Listening to <a href=\"#\">Zetsuen / Trooper Salute</a></span><span>—</span><span>Rogers, Arkansas</span><span>—</span><a href=\"#\">Working on this website</a></div>",
-      "css": ".ds-ribbon { display: flex; gap: 24px; white-space: nowrap; overflow: hidden; padding: 12px 24px; border-block: 1px solid #55534b; background: #292824; color: #f2f0e9; font: 14px Arial, Helvetica, sans-serif; } .ds-ribbon span:nth-child(even) { color: #b8b5aa; } .ds-ribbon a { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.22em; } .ds-ribbon a:hover, .ds-ribbon a:focus-visible { text-decoration-thickness: 2px; }"
     },
     {
       "name": "Heading rule",

@@ -15,28 +15,24 @@ const leadLine =
   id="about"
   aria-labelledby="about-title"
 >
-  {
-    log.length > 0 && (
-      <div
-        class="pointer-events-none absolute inset-0 -z-1 mask-[linear-gradient(to_bottom,#000_70%,transparent)] px-(--gutter) pt-[clamp(20px,2.4vw,40px)] font-mono text-[13px]/[2.1] text-[#dedbd1] reveal select-none [--delay:0.3s] [--reveal-duration:1.3s] phone:mask-[linear-gradient(to_bottom,#000_16%,transparent_40%)] unrevealed:opacity-0"
-        aria-hidden="true"
+  {log.length > 0 && <div
+    class="pointer-events-none absolute inset-0 -z-1 mask-[linear-gradient(to_bottom,#000_70%,transparent)] px-(--gutter) pt-[clamp(20px,2.4vw,40px)] font-mono text-[13px]/[2.1] text-[#dedbd1] reveal select-none [--delay:0.3s] [--reveal-duration:1.3s] phone:mask-[linear-gradient(to_bottom,#000_16%,transparent_40%)] unrevealed:opacity-0"
+    aria-hidden="true"
+  >
+    <p class="text-[#a9a69b]">$ git log --oneline</p>
+    <ol
+      class="h-full columns-4 gap-x-(--col-inset) [column-fill:balance] phone:columns-2"
+    >
+      {log.map((change) => <li
+        class:list={[
+          "truncate",
+          change.major ? "text-[#c6c3b8]" : "[&_code]:text-[#d3d0c5]",
+        ]}
       >
-        <p class="text-[#a9a69b]">$ git log --oneline</p>
-        <ol class="h-full columns-4 gap-x-(--col-inset) [column-fill:balance] phone:columns-2">
-          {log.map((change) => (
-            <li
-              class:list={[
-                "truncate",
-                change.major ? "text-[#c6c3b8]" : "[&_code]:text-[#d3d0c5]",
-              ]}
-            >
-              <code class="[font:inherit]">{change.hash}</code> {change.message}
-            </li>
-          ))}
-        </ol>
-      </div>
-    )
-  }
+        <code class="[font:inherit]">{change.hash}</code> {change.message}
+      </li>)}
+    </ol>
+  </div>}
   <div
     class="relative -mr-(--gutter) mb-[clamp(28px,3.4vw,56px)] flex items-center gap-[clamp(16px,2vw,32px)]"
   >
@@ -47,16 +43,19 @@ const leadLine =
     >
       <span
         class="block font-serif text-[clamp(110px,15vw,250px)]/[0.9] tracking-[-0.03em] phone:text-[40vw]"
-        aria-hidden="true">Me,</span
+        aria-hidden="true"
+        >Me,</span
       >
       <span
         class="absolute top-[44%] left-[62%] [transform:rotate(-4deg)] font-script text-[clamp(84px,11.5vw,190px)]/none whitespace-nowrap text-charcoal paper-outline-[clamp(4px,0.5vw,8px)] phone:text-[26vw]"
-        aria-hidden="true">briefly</span
+        aria-hidden="true"
+        >briefly</span
       >
     </h2>
     <span
       class="mt-[0.2em] h-[clamp(6px,0.8vw,14px)] min-w-12 flex-auto self-center bg-current reveal motion-safe:origin-right unrevealed:scale-x-0"
-      aria-hidden="true"></span>
+      aria-hidden="true"
+    ></span>
   </div>
   <div class="relative grid grid-cols-4 items-start phone:grid-cols-1">
     <p

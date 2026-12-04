@@ -9,9 +9,12 @@ import { about, links, now } from "../../lib/site";
 const films = await getFilms();
 const listening = now.listening;
 const sleeveTone = { white: 90, gamma: 1.3 };
-const sleeve = await ditherRemote(listening.artwork, 100, 100, sleeveTone).catch(
-  () => undefined,
-);
+const sleeve = await ditherRemote(
+  listening.artwork,
+  100,
+  100,
+  sleeveTone,
+).catch(() => undefined);
 const smallSleeve = await ditherRemote(
   listening.artwork,
   80,
@@ -47,70 +50,65 @@ const formatWatched = (date: string) =>
       >
         {about.films}
       </Blurb>
-      {
-        films.length > 0 && (
-          <ol class="grid grid-cols-4 items-start gap-x-[calc(6*var(--dot))] phone:grid-cols-2 phone:gap-y-10">
-            {films.map((film, i) => (
-              <li
-                class="reveal unrevealed:translate-x-12 unrevealed:opacity-0"
-                style={`--delay: ${0.12 + i * 0.08}s`}
-              >
-                <a class="group block" href={film.href}>
-                  {film.poster && (
-                    <figure
-                      class="relative aspect-[2/3] overflow-hidden"
-                      data-poster
-                      data-source={film.poster.source}
-                    >
-                      <img
-                        class="absolute inset-0 size-full [image-rendering:pixelated] in-data-[enhanced=true]:invisible"
-                        src={film.poster.src}
-                        alt=""
-                        width={film.poster.width}
-                        height={film.poster.height}
-                      />
-                      <canvas class="absolute top-0 left-0 [image-rendering:pixelated]" />
-                    </figure>
-                  )}
-                  <span class="mt-4 block font-serif text-[clamp(18px,1.5vw,28px)]/[1.2] text-balance group-hover:underline group-hover:decoration-1 group-focus-visible:underline">
-                    {film.title}
-                  </span>
-                  <span class="mt-1 block font-mono text-[13px] tracking-[0.06em] text-muted">
-                    {film.rating > 0 && (
-                      <>
-                        <span
-                          role="img"
-                          aria-label={`Rated ${film.rating} out of 5`}
-                        >
-                          {stars(film.rating)}
-                        </span>{" "}
-                        ·{" "}
-                      </>
-                    )}
-                    <time datetime={film.watched}>
-                      {formatWatched(film.watched)}
-                    </time>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        )
-      }
-      {
-        profile && (
-          <p class="mt-[clamp(28px,3vw,48px)] text-right text-[15px] reveal [--delay:0.5s] phone:text-left unrevealed:opacity-0">
-            <a
-              class="link phone:inline-flex phone:min-h-11 phone:items-center"
-              href={profile.href}
+      {films.length > 0 && <ol
+        class="grid grid-cols-4 items-start gap-x-[calc(6*var(--dot))] phone:grid-cols-2 phone:gap-y-10"
+      >
+        {films.map((film, i) => <li
+          class="reveal unrevealed:translate-x-12 unrevealed:opacity-0"
+          style={`--delay: ${0.12 + i * 0.08}s`}
+        >
+          <a class="group block" href={film.href}>
+            {film.poster && <figure
+              class="relative aspect-[2/3] overflow-hidden"
+              data-poster
+              data-source={film.poster.source}
             >
-              {films.length > 0
-                ? "Everything else on Letterboxd"
-                : "What I’ve been watching, on Letterboxd"}
-            </a>
-          </p>
-        )
-      }
+              <img
+                class="absolute inset-0 size-full [image-rendering:pixelated] in-data-[enhanced=true]:invisible"
+                src={film.poster.src}
+                alt=""
+                width={film.poster.width}
+                height={film.poster.height}
+              />
+              <canvas
+                class="absolute top-0 left-0 [image-rendering:pixelated]"
+              />
+            </figure>}
+            <span
+              class="mt-4 block font-serif text-[clamp(18px,1.5vw,28px)]/[1.2] text-balance group-hover:underline group-hover:decoration-1 group-focus-visible:underline"
+            >
+              {film.title}
+            </span>
+            <span
+              class="mt-1 block font-mono text-[13px] tracking-[0.06em] text-muted"
+            >
+              {film.rating > 0 && (
+                <>
+                  <span role="img" aria-label={`Rated ${film.rating} out of 5`}>
+                    {stars(film.rating)}
+                  </span
+                  >{" "} ·{" "}
+                </>
+              )}
+              <time datetime={film.watched}>
+                {formatWatched(film.watched)}
+              </time>
+            </span>
+          </a>
+        </li>)}
+      </ol>}
+      {profile && <p
+        class="mt-[clamp(28px,3vw,48px)] text-right text-[15px] reveal [--delay:0.5s] phone:text-left unrevealed:opacity-0"
+      >
+        <a
+          class="link phone:inline-flex phone:min-h-11 phone:items-center"
+          href={profile.href}
+        >
+          {films.length > 0
+            ? "Everything else on Letterboxd"
+            : "What I’ve been watching, on Letterboxd"}
+        </a>
+      </p>}
     </div>
   </div>
 </section>
@@ -136,20 +134,21 @@ const formatWatched = (date: string) =>
         href={listening.href}
         >{listening.track}<span
           class="ml-[0.3em] text-[0.45em] text-muted"
-          lang="ja">{listening.original}</span
+          lang="ja"
+          >{listening.original}</span
         ></a
       >
       <span class="text-[15px] text-muted">
-        by {listening.artist}<span class="phone:hidden"
+        by
+        {listening.artist}<span class="phone:hidden"
           >, what I’m listening to lately</span
         >
       </span>
       <span
         class="font-mono text-[13px] text-muted tabular-nums"
         aria-hidden="true"
-        ><span data-elapsed>0:00</span> / {
-          formatDuration(listening.seconds)
-        }</span
+        ><span data-elapsed>0:00</span> /
+        {formatDuration(listening.seconds)}</span
       >
     </p>
   </div>
@@ -165,24 +164,24 @@ const formatWatched = (date: string) =>
     >
       <DitherFrame src="/dither/record.png" size={100} />
     </figure>
-    {
-      sleeve ? (
-        <picture>
-          {smallSleeve && (
-            <source media="(max-width: 479px)" srcset={smallSleeve.src} />
-          )}
-          <img
-            class="relative block size-[calc(var(--sleeve)*var(--dot))] bg-charcoal [image-rendering:pixelated]"
-            src={sleeve.src}
-            alt=""
-            width={sleeve.width}
-            height={sleeve.height}
-          />
-        </picture>
-      ) : (
-        <span class="relative block size-[calc(var(--sleeve)*var(--dot))] border border-rule bg-charcoal" />
-      )
-    }
+    {sleeve ? (
+      <picture>
+        {smallSleeve && (
+          <source media="(max-width: 479px)" srcset={smallSleeve.src} />
+        )}
+        <img
+          class="relative block size-[calc(var(--sleeve)*var(--dot))] bg-charcoal [image-rendering:pixelated]"
+          src={sleeve.src}
+          alt=""
+          width={sleeve.width}
+          height={sleeve.height}
+        />
+      </picture>
+    ) : (
+      <span
+        class="relative block size-[calc(var(--sleeve)*var(--dot))] border border-rule bg-charcoal"
+      />
+    )}
   </a>
 </div>
 

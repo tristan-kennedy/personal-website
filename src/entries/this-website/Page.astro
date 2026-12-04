@@ -268,32 +268,34 @@ const recordSnippet = JSON.stringify(record, null, 2);
       data-reveal
     >
       <ol>
-        {
-          chapters.map(({ id, number, name, when, commits, swatch }, i) => (
-            <li
-              class="reveal unrevealed:-translate-x-4 unrevealed:opacity-0"
-              style={`--delay: ${i * 0.07}s`}
+        {chapters.map(({ id, number, name, when, commits, swatch }, i) => <li
+          class="reveal unrevealed:-translate-x-4 unrevealed:opacity-0"
+          style={`--delay: ${i * 0.07}s`}
+        >
+          <a
+            href={`#${id}`}
+            class:list={[
+              swatch,
+              "group grid min-h-[clamp(60px,6.5vw,104px)] grid-cols-[3ch_1fr_auto] items-center gap-x-4 px-(--gutter) py-3 phone:grid-cols-[2.5ch_1fr]",
+            ]}
+          >
+            <span
+              class="font-mono text-[15px] font-normal tracking-normal normal-case"
             >
-              <a
-                href={`#${id}`}
-                class:list={[
-                  swatch,
-                  "group grid min-h-[clamp(60px,6.5vw,104px)] grid-cols-[3ch_1fr_auto] items-center gap-x-4 px-(--gutter) py-3 phone:grid-cols-[2.5ch_1fr]",
-                ]}
-              >
-                <span class="font-mono text-[15px] font-normal tracking-normal normal-case">
-                  {number}
-                </span>
-                <span class="text-[clamp(22px,2.6vw,46px)]/[1.05] text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]">
-                  {name}
-                </span>
-                <span class="text-right font-mono text-[13px] font-normal tracking-[0.06em] normal-case phone:col-start-2 phone:mt-1 phone:text-left">
-                  {when.toLowerCase()} · {count(commits)}
-                </span>
-              </a>
-            </li>
-          ))
-        }
+              {number}
+            </span>
+            <span
+              class="text-[clamp(22px,2.6vw,46px)]/[1.05] text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]"
+            >
+              {name}
+            </span>
+            <span
+              class="text-right font-mono text-[13px] font-normal tracking-[0.06em] normal-case phone:col-start-2 phone:mt-1 phone:text-left"
+            >
+              {when.toLowerCase()} · {count(commits)}
+            </span>
+          </a>
+        </li>)}
       </ol>
     </nav>
 
@@ -308,8 +310,7 @@ const recordSnippet = JSON.stringify(record, null, 2);
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_80%,#e9d5ff_0%,transparent_70%),radial-gradient(50%_60%_at_85%_20%,#fbcfe8_0%,transparent_70%)] opacity-80"
-      >
-      </div>
+      ></div>
       <div class="relative mx-auto max-w-[62ch]">
         <h2
           id={`${one.id}-title`}
@@ -339,7 +340,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
           class:list={[
             pre,
             "mt-10 rounded-lg border border-[#e5e7eb] bg-white/80 text-[#374151]",
-          ]}><code>{helloSnippet}</code></pre>
+          ]}
+        ><code>{helloSnippet}</code></pre>
       </div>
       <figure
         data-reveal
@@ -371,9 +373,7 @@ const recordSnippet = JSON.stringify(record, null, 2);
         "bg-[#fbf1c7] font-[system-ui,sans-serif] text-[#282828] selection:bg-[#282828] selection:text-[#fbf1c7]",
       ]}
     >
-      <h2 id={`${two.id}-title`} class="text-body">
-        {two.number}. {two.name}
-      </h2>
+      <h2 id={`${two.id}-title`} class="text-body">{two.number}. {two.name}</h2>
       <p
         class="mt-2 max-w-[24ch] text-[clamp(30px,3.4vw,58px)]/[1.1] text-pretty"
       >
@@ -406,10 +406,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
           <pre
             tabindex="0"
             aria-label="The theme script"
-            class:list={[
-              pre,
-              "mt-8 bg-[#ebdbb2] text-[#3c3836]",
-            ]}><code>{themeSnippet}</code></pre>
+            class:list={[pre, "mt-8 bg-[#ebdbb2] text-[#3c3836]"]}
+          ><code>{themeSnippet}</code></pre>
         </div>
         <figure data-reveal class="self-start">
           <img
@@ -519,7 +517,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
             class:list={[
               pre,
               "mt-8 rounded-lg bg-[#1d2021] text-[#d5c4a1] phone:mx-0",
-            ]}><code>{crtSnippet}</code></pre>
+            ]}
+          ><code>{crtSnippet}</code></pre>
         </div>
         <figure
           data-reveal
@@ -541,8 +540,7 @@ const recordSnippet = JSON.stringify(record, null, 2);
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(18_16_16/0)_50%,rgb(0_0_0/0.25)_50%),linear-gradient(90deg,rgb(255_0_0/0.06),rgb(0_255_0/0.02),rgb(0_0_255/0.06))] bg-size-[100%_2px,3px_100%]"
-      >
-      </div>
+      ></div>
     </section>
 
     <section
@@ -568,7 +566,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
       <div class="mt-[clamp(40px,5vw,80px)] flex gap-8 phone:block">
         <span
           aria-hidden="true"
-          class="size-12 shrink-0 bg-[#d62828] phone:mb-8"></span>
+          class="size-12 shrink-0 bg-[#d62828] phone:mb-8"
+        ></span>
         <div class={measure}>
           <p>
             In December I started over on a branch called
@@ -615,10 +614,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
           <pre
             tabindex="0"
             aria-label="The Markdown page for this site"
-            class:list={[
-              pre,
-              "bg-white text-[#222222]",
-            ]}><code>{stubSnippet}</code></pre>
+            class:list={[pre, "bg-white text-[#222222]"]}
+          ><code>{stubSnippet}</code></pre>
           <figure data-reveal>
             <img
               src={stub.src}
@@ -650,19 +647,15 @@ const recordSnippet = JSON.stringify(record, null, 2);
         aria-hidden="true"
         class="flex flex-wrap gap-x-[0.45em] text-[clamp(36px,5vw,88px)]/[1] font-black tracking-[-0.02em] uppercase"
       >
-        {
-          greetings.map((greeting, position) => (
-            <span
-              class:list={[
-                "whitespace-nowrap",
-                position === 0 ? "text-white/90" : "text-white/25",
-                position > 3 && "phone:hidden",
-              ]}
-            >
-              {greeting}
-            </span>
-          ))
-        }
+        {greetings.map((greeting, position) => <span
+          class:list={[
+            "whitespace-nowrap",
+            position === 0 ? "text-white/90" : "text-white/25",
+            position > 3 && "phone:hidden",
+          ]}
+        >
+          {greeting}
+        </span>)}
       </div>
       <h2
         id={`${five.id}-title`}
@@ -695,9 +688,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
             The collections needed something in them, so they got placeholders:
             an “Among Us Particle Field Accelerator Experiment”, a scroll lab,
             an ambient canvas, a post about tuning the content pipeline, all
-            sharing one image called <code class="font-mono text-[0.88em]"
-              >test.png</code
-            >.
+            sharing one image called
+            <code class="font-mono text-[0.88em]">test.png</code>.
           </p>
           <p>
             This was also the month of the first AGENTS.md, a file of house
@@ -709,10 +701,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
           <pre
             tabindex="0"
             aria-label="The intro"
-            class:list={[
-              pre,
-              "mt-8 bg-[#b81f1f] text-white",
-            ]}><code>{introSnippet}</code></pre>
+            class:list={[pre, "mt-8 bg-[#b81f1f] text-white"]}
+          ><code>{introSnippet}</code></pre>
         </div>
         <div class="flex flex-col gap-12">
           <figure data-reveal>
@@ -791,21 +781,21 @@ const recordSnippet = JSON.stringify(record, null, 2);
           </p>
         </div>
         <ol class="border-t border-[#2a2a2e]">
-          {
-            realPages.map(([name, kind, when], position) => (
-              <li class="grid grid-cols-[5ch_1fr_auto] items-baseline gap-x-4 border-b border-[#2a2a2e] py-4 phone:grid-cols-[5ch_1fr]">
-                <span class="text-[11px] tracking-[0.2em] text-[#a5a5a5]">
-                  [0{position + 1}]
-                </span>
-                <span class="text-[clamp(18px,1.5vw,24px)] font-light">
-                  {name}
-                </span>
-                <span class="text-right text-[11px] tracking-[0.2em] text-[#a5a5a5] uppercase phone:col-start-2 phone:mt-1 phone:text-left">
-                  {kind}, {when}
-                </span>
-              </li>
-            ))
-          }
+          {realPages.map(([name, kind, when], position) => <li
+            class="grid grid-cols-[5ch_1fr_auto] items-baseline gap-x-4 border-b border-[#2a2a2e] py-4 phone:grid-cols-[5ch_1fr]"
+          >
+            <span class="text-[11px] tracking-[0.2em] text-[#a5a5a5]">
+              [0{position + 1}]
+            </span>
+            <span class="text-[clamp(18px,1.5vw,24px)] font-light">
+              {name}
+            </span>
+            <span
+              class="text-right text-[11px] tracking-[0.2em] text-[#a5a5a5] uppercase phone:col-start-2 phone:mt-1 phone:text-left"
+            >
+              {kind}, {when}
+            </span>
+          </li>)}
         </ol>
       </div>
 
@@ -849,14 +839,12 @@ const recordSnippet = JSON.stringify(record, null, 2);
         aria-label="Commits from 13 to 18 May 2026"
         class="mt-12 max-w-[62ch] border-t border-[#2a2a2e] font-mono text-[clamp(14px,1.1vw,17px)]"
       >
-        {
-          fixes.map(([day, message]) => (
-            <li class="flex gap-6 border-b border-[#2a2a2e] py-2.5">
-              <span class="shrink-0 text-[#8b8b90]">{day}</span>
-              <span>{message}</span>
-            </li>
-          ))
-        }
+        {fixes.map(([day, message]) => <li
+          class="flex gap-6 border-b border-[#2a2a2e] py-2.5"
+        >
+          <span class="shrink-0 text-[#8b8b90]">{day}</span>
+          <span>{message}</span>
+        </li>)}
       </ol>
 
       <div
@@ -946,7 +934,8 @@ const recordSnippet = JSON.stringify(record, null, 2);
           class:list={[
             pre,
             "col-span-2 col-start-2 mt-8 ml-(--col-inset) bg-charcoal text-paper",
-          ]}><code>{recordSnippet}</code></pre>
+          ]}
+        ><code>{recordSnippet}</code></pre>
 
         <div
           class:list={[
@@ -980,14 +969,10 @@ const recordSnippet = JSON.stringify(record, null, 2);
             "col-span-3 col-start-2 mt-(--section-space) pl-(--col-inset) text-muted phone:pl-0",
           ]}
         >
-          {
-            latest && (
-              <p>
-                {total} commits so far. The latest is “{latest.message}”,{" "}
-                <time datetime={latest.date}>{latest.date}</time>.
-              </p>
-            )
-          }
+          {latest && <p>
+            {total} commits so far. The latest is “{latest.message}”,{" "}
+            <time datetime={latest.date}>{latest.date}</time>.
+          </p>}
           <p class="mt-4 flex flex-wrap gap-x-10">
             <a
               class="text-charcoal link phone:inline-flex phone:min-h-11 phone:items-center"
@@ -995,16 +980,12 @@ const recordSnippet = JSON.stringify(record, null, 2);
             >
               $ cd ..
             </a>
-            {
-              link && (
-                <a
-                  class="text-charcoal link phone:inline-flex phone:min-h-11 phone:items-center"
-                  href={link}
-                >
-                  $ open {link.replace(/^https?:\/\//, "")}
-                </a>
-              )
-            }
+            {link && <a
+              class="text-charcoal link phone:inline-flex phone:min-h-11 phone:items-center"
+              href={link}
+            >
+              $ open {link.replace(/^https?:\/\//, "")}
+            </a>}
           </p>
         </div>
       </div>

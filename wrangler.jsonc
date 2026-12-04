@@ -1,11 +1,19 @@
 {
   "name": "personal-website",
-  "main": "./src/entries/open-court/components/worker.ts",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": [
+      "/*",
+      "!/_astro/*",
+      "!/dither/*",
+      "!/agents/*",
+      "!/favicon.svg",
+      "!/resume.pdf",
+    ],
   },
   "durable_objects": {
     "bindings": [{ "name": "COURT", "class_name": "Court" }],

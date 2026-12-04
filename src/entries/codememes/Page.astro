@@ -131,11 +131,13 @@ const questions = [
         <p class:list={[mono, "flex flex-wrap gap-x-8 pt-4"]}>
           <a
             class="link phone:inline-flex phone:min-h-11 phone:items-center"
-            href={play}>play it</a
+            href={play}
+            >play it</a
           >
           <a
             class="link phone:inline-flex phone:min-h-11 phone:items-center"
-            href={link}>source</a
+            href={link}
+            >source</a
           >
         </p>
       </div>
@@ -174,19 +176,15 @@ const questions = [
       <ol
         class="mx-auto max-w-[36em] space-y-[1.4em] font-serif text-[clamp(22px,2vw,32px)]/[1.35] tracking-[-0.01em]"
       >
-        {
-          questions.map((question, index) => (
-            <li
-              class:list={[card, "flex gap-[0.8em]"]}
-              style={`--delay:${index * 0.06}s`}
-            >
-              <span class="shrink-0 font-mono text-[0.55em]/[2.5] text-muted">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>{question}</span>
-            </li>
-          ))
-        }
+        {questions.map((question, index) => <li
+          class:list={[card, "flex gap-[0.8em]"]}
+          style={`--delay:${index * 0.06}s`}
+        >
+          <span class="shrink-0 font-mono text-[0.55em]/[2.5] text-muted">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span>{question}</span>
+        </li>)}
       </ol>
     </section>
 
@@ -216,29 +214,25 @@ const questions = [
         class="mt-(--section-space) grid grid-cols-4 gap-[clamp(8px,1vw,16px)] phone:grid-cols-2"
         data-reveal
       >
-        {
-          covers.map((cover, index) => (
-            <figure
-              class:list={[
-                card,
-                "overflow-hidden rounded-[clamp(6px,0.6vw,10px)] outline-2 -outline-offset-2",
-                cover.team === "red" && "outline-[#8e2927]",
-                cover.team === "blue" && "outline-[#1d507b]",
-                cover.team === "neutral" && "outline-[#7a6c55]",
-                cover.team === "assassin" && "outline-[#1a1917]",
-              ]}
-              style={`--delay:${index * 0.07}s`}
-            >
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                widths={[400, 800]}
-                sizes="(max-width: 700px) 50vw, 25vw"
-                class="block h-auto w-full"
-              />
-            </figure>
-          ))
-        }
+        {covers.map((cover, index) => <figure
+          class:list={[
+            card,
+            "overflow-hidden rounded-[clamp(6px,0.6vw,10px)] outline-2 -outline-offset-2",
+            cover.team === "red" && "outline-[#8e2927]",
+            cover.team === "blue" && "outline-[#1d507b]",
+            cover.team === "neutral" && "outline-[#7a6c55]",
+            cover.team === "assassin" && "outline-[#1a1917]",
+          ]}
+          style={`--delay:${index * 0.07}s`}
+        >
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={[400, 800]}
+            sizes="(max-width: 700px) 50vw, 25vw"
+            class="block h-auto w-full"
+          />
+        </figure>)}
       </div>
     </section>
 

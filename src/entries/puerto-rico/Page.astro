@@ -308,14 +308,12 @@ const quarter = "(max-width: 700px) 100vw, 26vw";
         aria-hidden="true"
         data-reveal
       >
-        {
-          Array.from({ length: 12 }, (_, i) => (
-            <span
-              class="aspect-[4/3] bg-[#35342f] reveal unrevealed:opacity-0"
-              style={`--delay: ${i * 0.08}s`}
-            />
-          ))
-        }
+        {Array.from({ length: 12 }, (_, i) => (
+          <span
+            class="aspect-[4/3] bg-[#35342f] reveal unrevealed:opacity-0"
+            style={`--delay: ${i * 0.08}s`}
+          />
+        ))}
       </div>
 
       <div
@@ -341,8 +339,7 @@ const quarter = "(max-width: 700px) 100vw, 26vw";
         <p
           class="col-span-4 col-start-3 font-mono text-[clamp(13px,1vw,16px)]/[2] tracking-[0.06em] text-muted phone:col-span-12 phone:col-start-1"
         >
-          next photo: img_0002<br />
-          friday, 6:56 am, luquillo
+          next photo: img_0002<br /> friday, 6:56 am, luquillo
         </p>
         <Photo
           src={photo("luquillo-cat")}
@@ -602,9 +599,11 @@ const quarter = "(max-width: 700px) 100vw, 26vw";
               found by some guy with a metal detector
             </p>
             <p class:list={[typed, "[--delay:1.1s]"]}>
-              not mailed yet<span
+              not mailed
+              yet<span
                 class="ml-1 inline-block h-[1em] w-[0.6em] translate-y-[0.15em] animate-blink bg-charcoal"
-                aria-hidden="true"></span>
+                aria-hidden="true"
+              ></span>
             </p>
           </div>
         </div>

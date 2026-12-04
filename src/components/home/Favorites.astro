@@ -24,7 +24,8 @@ const longestWord = (title: string) =>
   >
     <span
       class="h-[clamp(6px,0.8vw,14px)] min-w-12 flex-auto bg-current reveal motion-safe:origin-left phone:order-last phone:-ml-(--gutter) unrevealed:scale-x-0"
-      aria-hidden="true"></span>
+      aria-hidden="true"
+    ></span>
     <h2
       id="selected-title"
       class="flex-none font-display text-[max(76px,calc(12*var(--vw)))]/[0.8] font-extrabold tracking-[-0.03em] uppercase reveal [--delay:0.09s] phone:text-[calc((100vw-2*var(--gutter))/3.82)] unrevealed:translate-x-8 unrevealed:opacity-0"
@@ -33,74 +34,68 @@ const longestWord = (title: string) =>
     </h2>
   </div>
   <ol class="@container px-(--gutter) py-0">
-    {
-      picks.map((entry, i) => {
-        const even = i % 2 === 1;
-        return (
-          <li
+    {picks.map((entry, i) => {
+      const even = i % 2 === 1;
+      return <li
+        class:list={[
+          "reveal [--delay:var(--row)] not-first:mt-[clamp(28px,3.5vw,64px)] phone:not-first:mt-10 unrevealed:opacity-0",
+          even ? "unrevealed:translate-x-12" : "unrevealed:-translate-x-12",
+        ]}
+        style={`--n: ${entry.data.title.length}; --w: ${longestWord(entry.data.title)}; --fill: ${fills[i]}; --row: ${0.12 + i * 0.06}s`}
+      >
+        <a
+          class:list={[
+            "group relative flex items-start whitespace-nowrap [transition:color_0.3s_ease]",
+            "in-[ol:has(a:hover,a:focus-visible)]:not-[:hover,:focus-visible]:text-dim",
+            even
+              ? "-ml-(--gutter) flex-row-reverse font-serif text-(length:--fs)/[0.95] tracking-[-0.03em] [--fs:calc(var(--fill)*216cqi/var(--n))] phone:ml-0 phone:pl-11 phone:[--fs:calc(0.8*216cqi/var(--w))]"
+              : "-mr-(--gutter) font-display text-(length:--fs)/[0.84] font-extrabold tracking-[-0.035em] uppercase [--fs:calc(var(--fill)*240cqi/var(--n))] phone:mr-0 phone:pr-11 phone:[--fs:calc(0.8*240cqi/var(--w))]",
+          ]}
+          href={entry.url}
+        >
+          <span
             class:list={[
-              "reveal [--delay:var(--row)] not-first:mt-[clamp(28px,3.5vw,64px)] phone:not-first:mt-10 unrevealed:opacity-0",
-              even ? "unrevealed:translate-x-12" : "unrevealed:-translate-x-12",
+              "relative flex-none phone:min-w-0 phone:flex-1 phone:whitespace-normal",
+              even && "phone:text-right",
             ]}
-            style={`--n: ${entry.data.title.length}; --w: ${longestWord(entry.data.title)}; --fill: ${fills[i]}; --row: ${0.12 + i * 0.06}s`}
           >
-            <a
-              class:list={[
-                "group relative flex items-start whitespace-nowrap [transition:color_0.3s_ease]",
-                "in-[ol:has(a:hover,a:focus-visible)]:not-[:hover,:focus-visible]:text-dim",
-                even
-                  ? "-ml-(--gutter) flex-row-reverse font-serif text-(length:--fs)/[0.95] tracking-[-0.03em] [--fs:calc(var(--fill)*216cqi/var(--n))] phone:ml-0 phone:pl-11 phone:[--fs:calc(0.8*216cqi/var(--w))]"
-                  : "-mr-(--gutter) font-display text-(length:--fs)/[0.84] font-extrabold tracking-[-0.035em] uppercase [--fs:calc(var(--fill)*240cqi/var(--n))] phone:mr-0 phone:pr-11 phone:[--fs:calc(0.8*240cqi/var(--w))]",
-              ]}
-              href={entry.url}
+            <span
+              class="dither-text absolute top-0 left-0 [translate:0.05em_0.06em] [will-change:transform,translate] [--delay:0s] [transition:translate_0.7s_var(--ease-soft)_var(--delay),transform_0.45s_var(--ease-soft)] group-hover:[transform:translate(0.07em,0.08em)] group-focus-visible:[transform:translate(0.07em,0.08em)] unrevealed:[translate:0_0] revealing:[--delay:calc(var(--row)+0.3s)]"
+              aria-hidden="true"
             >
-              <span
-                class:list={[
-                  "relative flex-none phone:min-w-0 phone:flex-1 phone:whitespace-normal",
-                  even && "phone:text-right",
-                ]}
-              >
-                <span
-                  class="dither-text absolute top-0 left-0 [translate:0.05em_0.06em] [will-change:transform,translate] [--delay:0s] [transition:translate_0.7s_var(--ease-soft)_var(--delay),transform_0.45s_var(--ease-soft)] group-hover:[transform:translate(0.07em,0.08em)] group-focus-visible:[transform:translate(0.07em,0.08em)] unrevealed:[translate:0_0] revealing:[--delay:calc(var(--row)+0.3s)]"
-                  aria-hidden="true"
-                >
-                  {entry.data.title}
-                </span>
-                <span class="relative z-1">{entry.data.title}</span>
-              </span>
-              <span
-                class:list={[
-                  "relative z-1 flex flex-none flex-col gap-0.5 font-mono text-[13px]/[1.45] font-normal tracking-normal text-muted normal-case reveal [--delay:calc(var(--row)+0.5s)] unrevealed:opacity-0",
-                  "phone:absolute phone:top-0 phone:bottom-0 phone:m-0 phone:w-max phone:rotate-180 phone:flex-row phone:flex-wrap phone:content-start phone:justify-end phone:gap-x-3 phone:gap-y-1 phone:[writing-mode:vertical-rl]",
-                  even
-                    ? "mt-[calc(var(--fs)*0.16)] mr-[clamp(12px,1.2vw,24px)] items-end text-right phone:left-0"
-                    : "mt-[calc(var(--fs)*0.1)] ml-[clamp(12px,1.2vw,24px)] phone:right-0",
-                ]}
-              >
-                <time datetime={entry.data.date}>{entry.data.date}</time>
-                {entry.data.keywords.map((keyword) => (
-                  <span>{keyword.toLowerCase()}</span>
-                ))}
-              </span>
-              <span
-                class:list={[
-                  "pointer-events-none flex flex-none gap-[0.3em] opacity-60 [will-change:transform,translate,opacity] [--delay:0s] [transition:opacity_0.6s_ease_var(--delay),translate_0.7s_var(--ease-soft)_var(--delay),transform_0.6s_var(--ease-soft)] *:dither-text unrevealed:opacity-0 revealing:[--delay:calc(var(--row)+0.35s)] [&>span]:flex-none",
-                  "phone:hidden",
-                  even
-                    ? "flex-row-reverse mask-[linear-gradient(to_left,#000,transparent_70%)] pr-[0.3em] group-hover:[transform:translateX(-0.3em)] group-focus-visible:[transform:translateX(-0.3em)] unrevealed:[translate:0.6em_0]"
-                    : "mask-[linear-gradient(to_right,#000,transparent_70%)] pl-[0.3em] group-hover:[transform:translateX(0.3em)] group-focus-visible:[transform:translateX(0.3em)] unrevealed:[translate:-0.6em_0]",
-                ]}
-                aria-hidden="true"
-              >
-                {Array.from({ length: 3 }, () => (
-                  <span>{entry.data.title}</span>
-                ))}
-              </span>
-            </a>
-          </li>
-        );
-      })
-    }
+              {entry.data.title}
+            </span>
+            <span class="relative z-1">{entry.data.title}</span>
+          </span>
+          <span
+            class:list={[
+              "relative z-1 flex flex-none flex-col gap-0.5 font-mono text-[13px]/[1.45] font-normal tracking-normal text-muted normal-case reveal [--delay:calc(var(--row)+0.5s)] unrevealed:opacity-0",
+              "phone:absolute phone:top-0 phone:bottom-0 phone:m-0 phone:w-max phone:rotate-180 phone:flex-row phone:flex-wrap phone:content-start phone:justify-end phone:gap-x-3 phone:gap-y-1 phone:[writing-mode:vertical-rl]",
+              even
+                ? "mt-[calc(var(--fs)*0.16)] mr-[clamp(12px,1.2vw,24px)] items-end text-right phone:left-0"
+                : "mt-[calc(var(--fs)*0.1)] ml-[clamp(12px,1.2vw,24px)] phone:right-0",
+            ]}
+          >
+            <time datetime={entry.data.date}>{entry.data.date}</time>
+            {entry.data.keywords.map((keyword) => <span
+              >{keyword.toLowerCase()}</span
+            >)}
+          </span>
+          <span
+            class:list={[
+              "pointer-events-none flex flex-none gap-[0.3em] opacity-60 [will-change:transform,translate,opacity] [--delay:0s] [transition:opacity_0.6s_ease_var(--delay),translate_0.7s_var(--ease-soft)_var(--delay),transform_0.6s_var(--ease-soft)] *:dither-text unrevealed:opacity-0 revealing:[--delay:calc(var(--row)+0.35s)] [&>span]:flex-none",
+              "phone:hidden",
+              even
+                ? "flex-row-reverse mask-[linear-gradient(to_left,#000,transparent_70%)] pr-[0.3em] group-hover:[transform:translateX(-0.3em)] group-focus-visible:[transform:translateX(-0.3em)] unrevealed:[translate:0.6em_0]"
+                : "mask-[linear-gradient(to_right,#000,transparent_70%)] pl-[0.3em] group-hover:[transform:translateX(0.3em)] group-focus-visible:[transform:translateX(0.3em)] unrevealed:[translate:-0.6em_0]",
+            ]}
+            aria-hidden="true"
+          >
+            {Array.from({ length: 3 }, () => <span>{entry.data.title}</span>)}
+          </span>
+        </a>
+      </li>;
+    })}
   </ol>
   <Recents entries={recent} />
 </section>

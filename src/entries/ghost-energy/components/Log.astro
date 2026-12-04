@@ -23,7 +23,7 @@ const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
       data-idle
       aria-hidden="true"
       class="sticky top-0 h-dvh overflow-hidden bg-(--flood) text-(--ink) transition-[background-color,color] duration-500 ease-soft phone:z-20 phone:h-[46dvh]"
-      style="--flood:#2f6bff;--ink:#f2f0e9"
+      style="--flood: #2f6bff; --ink: #f2f0e9"
     >
       <GhostFigure
         name="log"
@@ -37,8 +37,7 @@ const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
       <p
         data-stage-tier
         class="absolute -top-[4%] right-[2%] font-display text-[min(64dvh,40vw)]/[0.8] font-extrabold text-transparent opacity-0 transition-[opacity,translate] duration-500 ease-soft [-webkit-text-stroke:clamp(2px,0.3vw,5px)_var(--ink)] phone:text-[34dvh] [[data-stage]:not([data-idle])_&]:opacity-100"
-      >
-      </p>
+      ></p>
       <img
         data-stage-photo
         alt=""
@@ -50,17 +49,18 @@ const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
         <p
           data-stage-name
           class="font-display text-[clamp(40px,4.4vw,92px)]/[0.88] font-extrabold tracking-[-0.02em] uppercase phone:hidden"
-        >
-        </p>
+        ></p>
         <p
           class="mt-3 flex flex-wrap items-center gap-2 font-mono text-[13px] tracking-[0.12em] uppercase phone:mt-0"
         >
           <span
             data-stage-place
-            class="bg-charcoal px-2 py-0.5 text-paper phone:hidden"></span>
+            class="bg-charcoal px-2 py-0.5 text-paper phone:hidden"
+          ></span>
           <span
             data-stage-status
-            class="bg-paper px-2 py-0.5 text-charcoal empty:hidden"></span>
+            class="bg-paper px-2 py-0.5 text-charcoal empty:hidden"
+          ></span>
         </p>
       </div>
     </div>
@@ -103,67 +103,64 @@ const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
         </div>
       </header>
 
-      {
-        ranked
-          .filter((row) => row.flavors.length)
-          .map(({ tier, flavors: row }) => (
-            <section
-              aria-labelledby={`log-${tier}`}
-              class="pb-[clamp(48px,6vw,112px)]"
-              data-reveal
+      {ranked
+        .filter((row) => row.flavors.length)
+        .map(({ tier, flavors: row }) => <section
+          aria-labelledby={`log-${tier}`}
+          class="pb-[clamp(48px,6vw,112px)]"
+          data-reveal
+        >
+          <h2
+            id={`log-${tier}`}
+            class="mb-[clamp(16px,2vw,32px)] flex items-end gap-4 border-b border-rule pb-3"
+          >
+            <span
+              class="grid size-[clamp(64px,6vw,112px)] place-items-center font-display text-[clamp(52px,5vw,96px)]/[1] font-extrabold reveal unrevealed:[clip-path:inset(0_100%_0_0)]"
+              style={`background:${tierColours[tier]};color:${tierInk[tier] === "charcoal" ? "#292824" : "#f2f0e9"}`}
             >
-              <h2
-                id={`log-${tier}`}
-                class="mb-[clamp(16px,2vw,32px)] flex items-end gap-4 border-b border-rule pb-3"
-              >
-                <span
-                  class="grid size-[clamp(64px,6vw,112px)] place-items-center font-display text-[clamp(52px,5vw,96px)]/[1] font-extrabold reveal unrevealed:[clip-path:inset(0_100%_0_0)]"
-                  style={`background:${tierColours[tier]};color:${tierInk[tier] === "charcoal" ? "#292824" : "#f2f0e9"}`}
+              <span class="sr-only">Tier </span>
+              {tier}
+            </span>
+          </h2>
+          <ol>
+            {row.map((flavor) => {
+              const can = byId.get(flavor.id)!;
+              return <li data-entry={can.id} class="group/entry">
+                <button
+                  type="button"
+                  data-can={can.id}
+                  class="grid w-full cursor-pointer grid-cols-[2.6em_clamp(40px,3.4vw,60px)_1fr] items-start gap-x-[clamp(12px,1.4vw,24px)] py-[clamp(16px,1.8vw,28px)] text-left transition-[background-color] duration-300 group-data-active/entry:bg-paper/[0.06] hover:bg-paper/[0.04]"
                 >
-                  <span class="sr-only">Tier </span>
-                  {tier}
-                </span>
-              </h2>
-              <ol>
-                {row.map((flavor) => {
-                  const can = byId.get(flavor.id)!;
-                  return (
-                    <li data-entry={can.id} class="group/entry">
-                      <button
-                        type="button"
-                        data-can={can.id}
-                        class="grid w-full cursor-pointer grid-cols-[2.6em_clamp(40px,3.4vw,60px)_1fr] items-start gap-x-[clamp(12px,1.4vw,24px)] py-[clamp(16px,1.8vw,28px)] text-left transition-[background-color] duration-300 group-data-active/entry:bg-paper/[0.06] hover:bg-paper/[0.04]"
-                      >
-                        <span class="pt-1 font-mono text-[13px] tracking-[0.08em] text-muted">
-                          #{String(can.rank).padStart(2, "0")}
-                        </span>
-                        <Can id={can.id} name="" sizes="60px" />
-                        <span class="min-w-0">
-                          <span class="block font-display text-[clamp(30px,2.8vw,52px)]/[0.92] font-extrabold tracking-[-0.01em] uppercase">
-                            {can.name}
-                          </span>
-                          <span class="mt-2 block max-w-[30em] text-[clamp(16px,1.2vw,19px)]/[1.55]">
-                            {can.review}
-                          </span>
-                          {can.status && (
-                            <span class="mt-2 block font-mono text-[13px] tracking-[0.12em] text-muted uppercase">
-                              {[
-                                statusTag[can.status],
-                                can.with && `with ${can.with}`,
-                              ]
-                                .filter(Boolean)
-                                .join(", ")}
-                            </span>
-                          )}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          ))
-      }
+                  <span
+                    class="pt-1 font-mono text-[13px] tracking-[0.08em] text-muted"
+                  >
+                    #{String(can.rank).padStart(2, "0")}
+                  </span>
+                  <Can id={can.id} name="" sizes="60px" />
+                  <span class="min-w-0">
+                    <span
+                      class="block font-display text-[clamp(30px,2.8vw,52px)]/[0.92] font-extrabold tracking-[-0.01em] uppercase"
+                    >
+                      {can.name}
+                    </span>
+                    <span
+                      class="mt-2 block max-w-[30em] text-[clamp(16px,1.2vw,19px)]/[1.55]"
+                    >
+                      {can.review}
+                    </span>
+                    {can.status && <span
+                      class="mt-2 block font-mono text-[13px] tracking-[0.12em] text-muted uppercase"
+                    >
+                      {[statusTag[can.status], can.with && `with ${can.with}`]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>}
+                  </span>
+                </button>
+              </li>;
+            })}
+          </ol>
+        </section>)}
 
       <section
         aria-labelledby="log-untried"
@@ -179,27 +176,23 @@ const statusTag = { retired: "Gone", limited: "Limited", event: "Event only" };
         <ul
           class="grid grid-cols-[repeat(auto-fill,minmax(clamp(48px,4.4vw,72px),1fr))] items-end gap-x-3 gap-y-5"
         >
-          {
-            unranked.map((flavor) => (
-              <li data-entry={flavor.id}>
-                <button
-                  type="button"
-                  data-can={flavor.id}
-                  class="group block w-full cursor-pointer"
-                  aria-label={`${flavor.name}, not tried yet`}
-                >
-                  <Can
-                    id={flavor.id}
-                    name=""
-                    sizes="72px"
-                    class:list={[
-                      "transition-[translate,rotate] duration-300 ease-soft group-hover:-translate-y-[6%] group-hover:-rotate-6",
-                    ]}
-                  />
-                </button>
-              </li>
-            ))
-          }
+          {unranked.map((flavor) => <li data-entry={flavor.id}>
+            <button
+              type="button"
+              data-can={flavor.id}
+              class="group block w-full cursor-pointer"
+              aria-label={`${flavor.name}, not tried yet`}
+            >
+              <Can
+                id={flavor.id}
+                name=""
+                sizes="72px"
+                class:list={[
+                  "transition-[translate,rotate] duration-300 ease-soft group-hover:-translate-y-[6%] group-hover:-rotate-6",
+                ]}
+              />
+            </button>
+          </li>)}
         </ul>
       </section>
     </div>

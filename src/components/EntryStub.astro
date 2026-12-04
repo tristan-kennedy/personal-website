@@ -36,18 +36,14 @@ const line = "font-mono text-[clamp(14px,1.1vw,18px)]/[2] text-muted";
     </div>
     <div class={line}>
       <p>Nothing here yet.</p>
-      {
-        link && (
-          <p>
-            <a
-              class="text-paper link phone:inline-flex phone:min-h-11 phone:items-center"
-              href={link}
-            >
-              $ open {link.replace(/^https?:\/\//, "")}
-            </a>
-          </p>
-        )
-      }
+      {link && <p>
+        <a
+          class="text-paper link phone:inline-flex phone:min-h-11 phone:items-center"
+          href={link}
+        >
+          $ open {link.replace(/^https?:\/\//, "")}
+        </a>
+      </p>}
     </div>
   </article>
 </Layout>

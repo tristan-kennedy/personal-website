@@ -2,3 +2,25 @@
   Content-Type: application/pdf
   Content-Disposition: inline; filename="Tristan-Kennedy-Resume.pdf"
   Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/mcp/server-card.json>; rel="service-desc", </.well-known/agent-skills/browse-archive/SKILL.md>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap", </.well-known/ai-catalog.json>; rel="ai-catalog", </rss.xml>; rel="alternate"; type="application/rss+xml"
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
