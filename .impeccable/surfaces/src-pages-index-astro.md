@@ -29,8 +29,8 @@ on the hero, drives all three so the composition keeps its proportions on every
 screen: the name is 27 `--vw`, shrinking to fit the screen height but never below
 21 `--vw` (on short screens the intro then sits just below the fold); Douglas is
 placed in em, so it always crosses TRISTAN at the same point; and the globe is
-2.05 × `--name` wide (at most 880px), running from the top of the hero to its
-"Home" caption at the foot. At the foot of the screen, left-aligned under KENNEDY,
+75% of the screen height (never wider than 62vw), running from the top of the
+hero to its "Home" caption, so it always sits behind the name. At the foot of the screen, left-aligned under KENNEDY,
 the intro with About me and Index beneath it.
 
 FORM: Owner-directed refinement over many live option rounds. seed: none (unavailable)
