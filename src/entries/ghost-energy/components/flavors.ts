@@ -26,7 +26,7 @@ export const tiers: Record<Tier, string[]> = {
     "sour-patch-kids-redberry",
     "sour-pink-lemonade",
   ],
-  C: ["merica-pop"],
+  C: ["warheads-sour-green-apple", "merica-pop"],
   D: ["welchs-grape"],
   F: ["aw-root-beer", "7up-lime"],
 };
@@ -48,6 +48,8 @@ export const reviews: Record<string, string> = {
   "sour-patch-kids-redberry":
     "Just isn’t as good as the other Sour Patch Kids.",
   "sour-pink-lemonade": "Too sour, in a bad way. Lowest B, almost C for me.",
+  "warheads-sour-green-apple":
+    "Tastes like a green apple Jolly Rancher, which is alright but not my favorite. Not that sour, which is good.",
   "merica-pop": "It just doesn’t do anything for me. Sweet and kind of boring.",
   "welchs-grape":
     "Tastes exactly like Welch’s grape juice, but I don’t like Welch’s grape juice.",
