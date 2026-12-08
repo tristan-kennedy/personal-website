@@ -8,12 +8,6 @@
       "skillPath": "SKILL.md",
       "computedHash": "04cdabbcceaa7b5d4bd4b1ea02339013503d623b270b5b3b2e274837494d7134",
       "installMode": "copy"
-    },
-    "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "46aaec59f0635e1472aeee79ee0c0707527683b3380bc307decf9abaf17481b3"
     }
   }
 }

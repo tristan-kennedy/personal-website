@@ -40,7 +40,7 @@ src/
     home/                    Homepage-only sections and pieces
       Hero.astro, HeroGlobe.astro
       About.astro, Favorites.astro, Recents.astro
-      Closing.astro, DitherApple.astro
+      Closing.astro, DitherApple.astro, PaperSpeckle.astro
     index/                   EntryRow.astro and EntryMeta.astro (one entry per line)
   pages/
     index.astro              Homepage
@@ -71,7 +71,8 @@ src/
     sweep.ts                 Dithered Index-to-entry transition
     dither/                  Shared threshold and sun (index.ts), palette, whole-dot
                              canvas sizing (fit.ts), canvas loop,
-                             globe, apple, About portrait and record, the About map projection and
+                             globe, apple, the portrait treatment (About portrait and
+                             Index hand), About record, the About map projection and
                              flight route (where.ts, route.ts), build-time dithering of
                              remote images (remote.ts) and the live poster canvas
                              (poster.ts), the Index effect stage (effect.ts), the noise and
@@ -88,11 +89,12 @@ scripts/
                              pillow-heif, and opencv, plus torch and
                              simple-lama-inpainting (--no-deps) for removal
   full-history.mjs           Unshallow CI checkouts so the git log is complete
-public/                      Static files (favicon, résumé, dither PNGs, _headers)
+public/                      Static files (favicon, résumé, dither PNGs, _headers,
+                             _redirects)
 wrangler.jsonc               Workers deploy config: serves dist/ as static assets and
-                             runs Open Court's Worker for /api/*
+                             runs the site Worker first for everything else
 resume/                      Typst résumé source and fonts
-docs/                        PRODUCT.md, DESIGN.md, this file
+docs/                        PRODUCT.md, DESIGN.md, LOG.md, this file
 ```
 
 Each entry page is `src/entries/<slug>/Page.astro`, beside that entry's metadata and
@@ -140,7 +142,7 @@ the résumé). It sends `/api/court` to Open Court's Durable Object, hands agent
   and SKILL.md, Poppy).
 - `serve.ts` handles the agent routes for the site Worker: the read-only MCP server at
   `/mcp` (`mcp.ts`, built on `@modelcontextprotocol/sdk`), site search at
-  `/.well-known/search`, and a page's `index.md` when a request sends
+  `/.well-known/search` (over the corpus `pages.ts` loads), and a page's `index.md` when a request sends
   `Accept: text/markdown`.
 - `catalog.ts` holds the tool definitions and search endpoint shared by the Worker, the
   build, the `<meta name="agent:*">` tags in `Layout.astro`, and `webmcp.ts`, which
@@ -164,6 +166,8 @@ Everything is Tailwind. Write utilities inline on the element. Reach for
   `calc(N*var(--vw))` rather than `Nvw`, so ultrawide screens scale by height instead.
 - **Custom variants**:
   - `phone:` is the single 700px breakpoint (max-width).
+  - `deck:` and `list:` split the Index between the touch deck (under 1101px or no
+    hover) and the desktop list.
   - `hover:` is plain `:hover`, without Tailwind's hover media query, so touch matches desktop.
   - `ready:` and `unrevealed:` target a `[data-reveal]` section's entrance. Put
     `reveal` on any piece that animates, and give it its hidden state with
@@ -173,7 +177,7 @@ Everything is Tailwind. Write utilities inline on the element. Reach for
     hover transitions stay immediate afterwards.
 - **Utilities**: `paper` (light surface), `link` (underline that thickens on hover
   and focus), `paper-outline-[w]` (paper text stroke under the fill),
-  `paper-halo`, `dither-text` (dim dithered text fill), `dither-fill` (a
+  `paper-halo`, `charcoal-halo`, `dither-text` (dim dithered text fill), `dither-fill` (a
   current-colour checker on the shared dot), and `reveal`.
 - **Base**: a small reset on top of Tailwind's preflight, plus focus and selection colours.
 
@@ -208,9 +212,8 @@ and each level works without the others:
    `/index/<slug>`. Its files go in `assets/` and `components/`, as in Entry folders.
 
 An effect stays small and hugs its title, never takes clicks, keeps the title readable
-(rows always sit above it), and has a still frame under reduced motion. See the scenes
-in the Index surface brief. `src/entries/` is read by globs, so nothing needs
-registering. Restart `pnpm dev` after adding a folder.
+(rows always sit above it), and has a still frame under reduced motion.
+`src/entries/` is read by globs, so nothing needs registering. Restart `pnpm dev` after adding a folder.
 
 ## Build and deploy
 

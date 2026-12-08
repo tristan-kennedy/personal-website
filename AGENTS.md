@@ -7,8 +7,13 @@ Tristan Kennedy's personal archive: Astro, Tailwind CSS v4, static on Cloudflare
 - `docs/PRODUCT.md`: what the site is for, the content model, and constraints.
 - `docs/DESIGN.md`: the visual system. Read it before any interface change.
 - `docs/ARCHITECTURE.md`: file layout, packages, and styling conventions.
-- `.impeccable/surfaces/`: each page's composition and what was rejected (`src-pages-index-astro.md` is the homepage, `src-pages-index-index-astro.md` is the Index, `src-pages-about-astro.md` is About, `src-pages-404-astro.md` is the 404, `src-entries-dipsy-dolphin-page-astro.md` is Dipsy's page, `src-entries-escapism-as-escapism-page-astro.md` is Escapism, `src-entries-2d-raycasting-page-astro.md` is the raycasting simulator, `src-entries-this-website-page-astro.md` is This website, `src-entries-puerto-rico-page-astro.md` is Puerto Rico, `src-entries-codememes-page-astro.md` is Codememes, `src-entries-maine-page-astro.md` is Maine, `src-entries-open-court-page-astro.md` is Open Court, `src-entries-ghost-energy-page-astro.md` is the Ghost Energy tier list).
-- Impeccable lives in `.agents/skills/impeccable/` (pinned by `skills-lock.json`, defaults in `.impeccable/config.json`). Follow its SKILL.md for design work. The owner's explicit instructions take precedence.
+
+## Docs
+
+- Docs describe how things are now, in as few words as possible. They are not a changelog or a feature tour.
+- If a change makes a sentence in a doc false, fix or delete that sentence in the same change. Don't add sections, examples or detail while you're there.
+- Anything else worth keeping (a lesson, the story behind a decision, a possible doc addition) goes as one dated line at the end of `docs/LOG.md`. Create it if it's missing. The owner folds the log into the docs from time to time.
+- Product direction, business and marketing notes live in the owner's Obsidian vault at `~/Vault/Projects/Personal Website/`. Read them when they help and they're available; they won't exist on remote machines.
 
 ## Rules
 

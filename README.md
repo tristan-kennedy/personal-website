@@ -10,8 +10,8 @@ mise run build
 
 Without mise, use Node 22.13+ and `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm build`.
 
-Cloudflare Workers Builds runs `pnpm build` and serves `dist/` (see `wrangler.jsonc`), plus the
-Open Court Worker on `/api/*`. The Typst résumé
+Cloudflare Workers Builds runs `pnpm build` and serves `dist/` (see `wrangler.jsonc`), plus one
+Worker for Open Court and the AI agent routes. The Typst résumé
 in `resume/` is compiled to `/resume.pdf` during the build.
 
 Each entry is a folder in `src/entries/`, with its metadata in `entry.json`:
